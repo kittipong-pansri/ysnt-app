@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>งานสอบสวน สภ.เมืองยโสธร</title>
 <meta name="theme-color" content="#0F2A4A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,100 +12,1326 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<style>.top{padding-top:calc(18px + env(safe-area-inset-top))}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F2A4A;--gold:#E2B93B;--ink:#14202E;--mute:#56657A;--line:#E1E6EC}
+:root{--navy:#0F2A4A;--navy2:#081a30;--gold:#E2B93B;--bg:#F3F5F8;--line:#E1E6EC;--ink:#14202E;--ink2:#3A4A5C;--mute:#56657A;--green:#1E7A46;--red:#9B2C1F;--plum:#4A1D2E}
 *{box-sizing:border-box}
-body{margin:0;font-family:Sarabun,"Noto Sans Thai",Tahoma,system-ui,sans-serif;background:var(--navy);color:#fff;min-height:100vh;-webkit-text-size-adjust:100%}
-.wrap{max-width:460px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px 32px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.logo{width:150px;height:150px;display:flex;align-items:center;justify-content:center}
-.logo img{width:150px;height:150px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
-h1{font-size:24px;margin:8px 0 0}
-.sub{color:var(--gold);font-size:16px;margin:0}
-.go{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border-radius:14px;background:var(--gold);color:var(--navy);font-size:19px;font-weight:700;text-decoration:none;margin-top:8px}
-.card{background:#fff;color:var(--ink);border-radius:16px;padding:16px;width:100%;text-align:left}
-.card h2{font-size:17px;margin:0 0 8px}
-.card ol{margin:0;padding-left:22px;line-height:1.75;font-size:15px}
-.card p{font-size:14px;color:var(--mute);line-height:1.6;margin:6px 0 0}
-.tabs{display:flex;gap:6px;margin-bottom:10px}
-.tabs button{flex:1;height:40px;border-radius:10px;border:1px solid var(--line);background:#F3F5F8;font:inherit;font-size:14px;font-weight:600;color:var(--ink)}
-.tabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.hide{display:none}
-label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
-input{width:100%;height:46px;border:1px solid #C7D0DB;border-radius:10px;padding:0 12px;font:inherit;font-size:15px}
-.btn{width:100%;height:46px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:700;margin-top:8px}
-.ok{color:#1E5E38;font-size:14px;margin-top:8px;font-weight:600}
-.err{color:#9B2C1F;font-size:14px;margin-top:8px}
-.foot{color:#8FA3BC;font-size:12px}
-.share{display:inline-block;vertical-align:-3px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+button,input,select{font-family:inherit;font-size:16px}
+button{cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:640px;margin:0 auto;min-height:100vh;position:relative}
+.top{background:var(--navy);color:#fff;padding:18px 16px 56px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:18px;line-height:1.2;display:block}
+.brand small{color:var(--gold);font-size:13px}
+.who{margin-top:8px;font-size:13px;color:#B8C4D3}
+.adminbtn{margin-left:auto;background:var(--gold);color:var(--navy);border:0;border-radius:10px;height:40px;padding:0 12px;font-weight:700;font-size:14px;position:relative}
+.badge{position:absolute;top:-6px;right:-6px;background:#C0392B;color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;line-height:20px;text-align:center;padding:0 5px}
+.card{background:#fff;border-radius:16px;border:1px solid var(--line)}
+.searchcard{margin:-40px 16px 0;padding:14px;box-shadow:0 6px 20px rgba(15,42,74,.12);display:flex;flex-direction:column;gap:10px;position:relative;border:0}
+.searchcard label{font-size:14px;font-weight:600;color:var(--ink2)}
+.sbox{display:flex;align-items:center;gap:8px;border:2px solid var(--navy);border-radius:12px;padding:0 6px 0 12px;height:52px}
+.sbox input{border:0;outline:none;flex:1;min-width:0;font-size:17px;background:transparent}
+.sbox button{height:40px;border:0;border-radius:9px;background:var(--navy);color:#fff;padding:0 14px;font-weight:700}
+.clear{background:transparent!important;color:var(--mute)!important;padding:0 6px!important;font-size:20px!important}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;height:44px;border-radius:10px;border:1px solid #C7D0DB;background:#fff;color:var(--navy);font-weight:600;font-size:15px}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:16px 16px 40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigcard{text-align:left;padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.bigcard b{font-size:18px}.bigcard span{font-size:13px;color:var(--mute);line-height:1.4}
+.ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.sec{font-size:14px;font-weight:600;color:var(--ink2);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px;margin-top:18px}
+.stats b{font-size:20px;color:var(--navy);display:block}.stats span{font-size:12px;color:var(--mute)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink2);margin:4px 2px 10px}
+.case{padding:14px 16px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;text-align:left;width:100%;color:var(--ink)}
+.case .nm{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.case .nm b{font-size:17px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-jail{background:#FDE8E6;color:#9B2C1F}.p-sus{background:#FBF3DC;color:#6B520A}.p-fine{background:#E8EEF6;color:#0F2A4A}.p-free{background:#E3F2E9;color:#1E5E38}.p-other{background:#EEF1F5;color:#3A4A5C}
+.charge{font-size:14px;color:var(--ink2);line-height:1.45}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px}
+.g3 span{color:var(--mute);display:block}
+.sum{background:var(--bg);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.5}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.src{background:#E8EEF6;color:var(--navy);border-radius:6px;padding:2px 8px;font-weight:600;white-space:nowrap;max-width:55%;overflow:hidden;text-overflow:ellipsis}
+.vrow{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;margin-bottom:6px}
+.moo{width:44px;flex:none;text-align:center;font-size:12px;color:var(--mute);line-height:1.1}
+.moo b{font-size:18px;color:var(--navy);display:block}
+.vtxt{flex:1;min-width:0}.vtxt b{font-size:15px;display:block}.vtxt span{font-size:13px;color:var(--ink2)}
+.call{width:48px;height:48px;flex:none;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center}
+.empty{text-align:center;color:var(--mute);padding:30px 10px;font-size:15px;line-height:1.6}
+.spin{width:28px;height:28px;border:3px solid #C7D0DB;border-top-color:var(--navy);border-radius:50%;animation:sp 0.8s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* sheet */
+.sheetbg{position:fixed;inset:0;background:rgba(8,26,48,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px 28px}
+.sheet h2{margin:0 0 4px;font-size:20px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px;margin:12px 0}
+.kv span{color:var(--mute)}
+.verdict{white-space:pre-wrap;font-size:15px;line-height:1.7;background:var(--bg);border-radius:12px;padding:12px 14px}
+.btn{height:48px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:700;padding:0 16px;font-size:16px}
+.btn.ghost{background:#fff;border:1px solid var(--navy);color:var(--navy)}
+.btn.ok{background:var(--green)}.btn.no{background:#fff;border:1px solid #C7D0DB;color:var(--red)}
+.row{display:flex;gap:8px}
+/* screens */
+.screen{min-height:100vh}
+.regtop{background:var(--navy);color:#fff;padding:26px 24px 20px;text-align:center}
+.regtop h1{margin:6px 0 2px;font-size:22px}
+.regbody{background:#fff;border-radius:24px 24px 0 0;margin-top:-4px;padding:22px 20px 30px;display:flex;flex-direction:column;gap:12px;max-width:640px;margin-left:auto;margin-right:auto}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:13px;font-weight:600;color:var(--ink2)}
+.f input,.f select{height:48px;border:1px solid #C7D0DB;border-radius:10px;padding:0 12px;background:#fff}
+.err{color:var(--red);font-size:14px}
+.note{font-size:13px;color:var(--mute);text-align:center;line-height:1.6}
+.wait{padding:70px 24px 30px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;max-width:520px;margin:0 auto}
+.circle{width:96px;height:96px;border-radius:50%;background:#FBF3DC;display:flex;align-items:center;justify-content:center}
+/* admin */
+.atop{background:var(--navy);padding:14px 16px 0;color:#fff}
+.atabs{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
+.atab{flex:1;min-width:84px;background:transparent;border:0;color:#B8C4D3;padding:10px 4px;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+.atab.on{color:#fff;font-weight:700;border-bottom-color:var(--gold)}
+.ucard{padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.log{display:flex;gap:10px;padding:9px 2px;border-bottom:1px solid #EEF1F5}
+.log .t{width:86px;flex:none;font-size:12px;color:var(--mute);line-height:1.3}
+.log b{font-size:14px;display:block}.log span{font-size:13px;color:var(--ink2)}
+.drop{border:2px dashed #8FA3BC;border-radius:16px;background:#fff;padding:18px;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;color:var(--ink)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:8px;background:var(--navy);width:0}
+.warn{background:#FFFBEF;border-color:#E8D59A}
+.topics{display:grid;gap:12px;padding:16px 16px 0}
+.topics.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcard{text-align:left;padding:16px;display:flex;flex-direction:column;gap:8px;color:var(--ink);border:2px solid var(--line);position:relative}
+.tcard .ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.tcard .tt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tcard b{font-size:18px}.tcard small{font-size:13px;color:var(--mute);line-height:1.4}
+.topics.big .tcard.y{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}
+.tcard.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy) inset}
+.tcard.y.on{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum) inset}
+.tcard.on:after{content:'✓';position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tcard.y.on:after{background:var(--plum)}
+.topics.small{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.topics.small .tcard{padding:8px 4px;flex-direction:row;align-items:center;justify-content:center;gap:6px}
+.topics.small .tcard .ico{width:26px;height:26px;border-radius:7px}
+.topics.small .tcard .ico svg{width:18px;height:18px}
+.topics.small .tcard b{font-size:13.5px;white-space:nowrap}.topics.small .tcard small{display:none}
+.topics.small .tcard.on:after{display:none}
+.topics.small .tcard.on{background:var(--navy)}.topics.small .tcard.y.on{background:var(--plum)}
+.topics.small .tcard.on b{color:#fff}
+.tbtn{flex:1;height:44px;border-radius:10px;border:0;background:var(--bg);color:var(--ink2);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px;white-space:nowrap}
+.tbtn i{font-style:normal;font-size:12px;opacity:.65}
+.tbtn.on{background:var(--navy);color:#fff;font-weight:700}
+.tbtn.on.y{background:var(--plum)}
+.hint{font-size:12px;color:var(--mute)}
+.edit{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 10px;border-radius:8px;border:0;background:#FBF3DC;color:#8A6A0F;font-size:13px;font-weight:700;white-space:nowrap}
+.edit.y{background:#F3E3E8;color:var(--plum)}
+.pen{width:44px;height:48px;flex:none;border-radius:12px;border:0;background:#FBF3DC;color:#8A6A0F;display:flex;align-items:center;justify-content:center}
+.addbtn{width:100%;height:46px;border:2px dashed #C9B26A;border-radius:12px;background:transparent;color:#8A6A0F;font-weight:700;font-size:15px;margin-top:4px}
+.f textarea{border:1px solid #C7D0DB;border-radius:10px;padding:10px 12px;background:#fff;font-family:inherit;font-size:16px;min-height:90px;resize:vertical}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.f input,.f select,.f textarea{width:100%;min-width:0}
+.btn.del{background:#fff;border:1px solid #E7B9B2;color:var(--red)}
+.btn.y{background:var(--plum)}
+.ycard{padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--plum);cursor:pointer}
+.ycard .nm{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ycard .nm b{font-size:17px}
+.ynote{background:#F6EEF1;border-radius:8px;padding:7px 10px;font-size:14px;line-height:1.5}
+.ys-0{background:#F3E3E8;color:var(--plum)}.ys-1{background:#E3F2E9;color:#1E5E38}.ys-2{background:#FDE8E6;color:#9B2C1F}.ys-3{background:#EEF1F5;color:#3A4A5C}.ys-4{background:#EEF1F5;color:#3A4A5C}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{border:1px dashed #C7D0DB;border-radius:12px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--bg);color:var(--mute);font-size:13px;overflow:hidden;position:relative;text-align:center;padding:6px}
+.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:11px}
+.ph.btnlike{cursor:pointer}
+.tl{border-left:2px solid #E1C9D2;margin-left:6px;padding-left:14px;display:flex;flex-direction:column;gap:12px}
+.tl .it{position:relative}
+.tl .it:before{content:'';position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--plum)}
+.tl .it.ed:before{background:#C7D0DB}
+.tl small{color:var(--mute);font-size:12px;display:block}
+.tl p{margin:2px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.secret{background:#F6EEF1;border:1px solid #E7CFD8;border-radius:12px;padding:10px 12px;font-size:13px;color:var(--plum);line-height:1.5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
 </style>
 </head>
 <body>
-<div class="wrap" id="page">
-  <div class="logo"><img src="logo.png" alt="โลโก้ตำรวจ"></div>
-  <h1>งานสอบสวน สภ.เมืองยโสธร</h1>
-  <p class="sub">โดยผู้กองท็อป</p>
-  <a class="go" id="go" href="#">เปิดแอป</a>
+<div id="boot" class="screen"><div class="spin" style="margin-top:40vh"></div><div id="bootMsg" style="text-align:center;color:#56657A;font-size:14px;padding:0 24px;line-height:1.6"></div></div>
+<script>
+/* ถ้าแอปมีปัญหา ให้ขึ้นข้อความบนจอแทนการหมุนค้าง */
+window.__bootErr=function(m){var b=document.getElementById('bootMsg');if(!b)return;var sp=document.querySelector('#boot .spin');if(sp)sp.style.display='none';
+  b.style.marginTop='30vh';b.innerHTML='';var t=document.createElement('div');t.style.cssText='font-size:17px;font-weight:700;color:#14202E;margin-bottom:6px';t.textContent='เปิดแอปไม่สำเร็จ';b.appendChild(t);
+  var d=document.createElement('div');d.textContent=m;b.appendChild(d);var r=document.createElement('button');r.textContent='ลองใหม่';r.style.cssText='margin-top:14px;height:46px;padding:0 24px;border:0;border-radius:12px;background:#0F2A4A;color:#fff;font-weight:700;font-size:16px';r.onclick=function(){location.reload();};b.appendChild(r);};
+window.addEventListener('error',function(e){var bt=document.getElementById('boot');if(bt&&!bt.classList.contains('hide'))window.__bootErr('ข้อผิดพลาด: '+(e.message||'ไม่ทราบสาเหตุ')+' (บรรทัด '+(e.lineno||'-')+')');});
+</script>
 
-  <div class="card">
-    <h2>ติดตั้งไอคอนไว้บนหน้าจอโทรศัพท์</h2>
-    <div class="tabs" role="group" aria-label="เลือกโทรศัพท์">
-      <button type="button" data-os="ios" aria-pressed="true">iPhone</button>
-      <button type="button" data-os="android" aria-pressed="false">Android</button>
+<!-- ลงทะเบียน -->
+<div id="reg" class="screen hide" style="background:var(--navy)">
+  <div class="regtop">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#E2B93B" stroke-width="1.6" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <h1>งานสอบสวน สภ.เมืองยโสธร</h1><div style="color:var(--gold);font-size:14px">โดยผู้กองท็อป</div>
+  </div>
+  <form class="regbody" id="regForm" autocomplete="on">
+    <div><b style="font-size:19px">ลงทะเบียนเข้าใช้งาน</b><div style="font-size:14px;color:var(--mute)">ลงทะเบียนครั้งเดียว ไม่ต้องจำรหัสผ่าน</div></div>
+    <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px">
+      <div class="f"><label for="rRank">ยศ</label><select id="rRank" required>
+        <option value="">เลือก</option><option>ส.ต.ต.</option><option>ส.ต.ท.</option><option>ส.ต.อ.</option><option>จ.ส.ต.</option><option>ด.ต.</option><option>ร.ต.ต.</option><option>ร.ต.ท.</option><option>ร.ต.อ.</option><option>พ.ต.ต.</option><option>พ.ต.ท.</option><option>พ.ต.อ.</option><option>ว่าที่ ร.ต.ต.</option><option>ว่าที่ ร.ต.ท.</option><option>ว่าที่ ร.ต.อ.</option><option>ว่าที่ พ.ต.ต.</option><option>ว่าที่ พ.ต.ท.</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div>
+      <div class="f"><label for="rFirst">ชื่อ</label><input id="rFirst" required maxlength="60" placeholder="ชื่อจริง"></div>
     </div>
-    <ol data-for="ios">
-      <li>เปิดหน้านี้ใน <b>Safari</b> (ไม่ใช่ Chrome)</li>
-      <li>กดปุ่มแชร์ <svg class="share" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> ด้านล่าง</li>
-      <li>เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> แล้วกด <b>เพิ่ม</b></li>
-    </ol>
-    <ol data-for="android" class="hide">
-      <li>เปิดหน้านี้ใน <b>Chrome</b></li>
-      <li>กดปุ่ม <b>⋮</b> มุมขวาบน</li>
-      <li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li>
-    </ol>
-    <p>ไอคอนโลโก้ตำรวจจะขึ้นบนหน้าจอ แตะเมื่อไหร่ก็เข้าแอปได้ทันที</p>
-  </div>
-
-  <div class="card">
-    <h2>ไม่อยากลงทะเบียนซ้ำ (แนะนำ)</h2>
-    <p style="margin:0 0 10px">ถ้าได้รับอนุมัติแล้ว ให้เข้าแอป กด "ลิงก์เข้าแอปของฉัน" ที่หัวแอป แล้วคัดลอกมาวางที่นี่ <b>ก่อน</b>เพิ่มไอคอนลงหน้าจอ</p>
-    <label for="pl">ลิงก์เข้าแอปของฉัน</label>
-    <input id="pl" inputmode="url" autocomplete="off" placeholder="https://script.google.com/…/exec?k=…">
-    <button class="btn" id="save" type="button">บันทึกลิงก์ของฉัน</button>
-    <div id="msg" aria-live="polite"></div>
-    <p>ลิงก์ส่วนตัวเป็นของคุณคนเดียว ห้ามส่งให้คนอื่น</p>
-  </div>
-  <div class="foot">สำหรับเจ้าหน้าที่ สภ.เมืองยโสธร เท่านั้น</div>
+    <div class="f"><label for="rLast">นามสกุล</label><input id="rLast" required maxlength="60" placeholder="นามสกุล"></div>
+    <div class="f"><label for="rPos">ตำแหน่ง</label><input id="rPos" maxlength="80" placeholder="เช่น รอง สว.(สอบสวน)"></div>
+    <div class="f"><label for="rPhone">เบอร์โทร</label><input id="rPhone" type="tel" maxlength="20" required placeholder="08x-xxx-xxxx"></div>
+    <div class="err" id="regErr"></div>
+    <button class="btn" type="submit" id="regBtn" style="height:52px;font-size:17px">ส่งคำขอเข้าใช้งาน</button>
+    <div class="note">เคยได้รับอนุมัติแล้ว? กรอกชื่อ นามสกุล และเบอร์เดิม เข้าได้ทันที ไม่ต้องรออนุมัติใหม่<br>ระบบบันทึกชื่อและเวลาทุกครั้งที่เข้าใช้</div>
+  </form>
 </div>
+
+<!-- รออนุมัติ -->
+<div id="wait" class="screen hide"><div class="wait">
+  <div class="circle"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8A6A0F" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+  <h1 id="waitTitle" style="margin:0;font-size:23px">ส่งคำขอแล้ว รอการยืนยัน</h1>
+  <p id="waitText" style="margin:0;font-size:16px;color:var(--ink2);line-height:1.6">ผู้กองท็อปจะเห็นคำขอของคุณในแอป<br>อนุมัติแล้วเข้าแอปได้ทันที ไม่ต้องใส่รหัส</p>
+  <div class="card" style="width:100%;padding:14px 18px;text-align:left;font-size:15px" id="waitInfo"></div>
+  <button class="btn ghost" id="waitCheck" style="width:100%">ตรวจสอบสถานะอีกครั้ง</button>
+</div></div>
+
+<!-- แอปหลัก -->
+<div id="app" class="screen hide"><div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#E2B93B" stroke-width="1.8" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b>งานสอบสวน สภ.เมืองยโสธร</b><small>โดยผู้กองท็อป</small></div>
+      <button class="adminbtn hide" id="adminBtn">ผู้ดูแล<span class="badge hide" id="adminBadge"></span></button>
+    </div>
+    <div class="who" id="who"></div>
+  </div>
+  <form class="card searchcard" id="sForm">
+    <label for="q" id="qLabel">พิมพ์ชื่อคน หรือเลขคดี</label>
+    <div class="sbox">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" autocomplete="off" enterkeyhint="search" placeholder="เช่น ประเทือง / อ71/2569">
+      <button type="button" class="clear hide" id="qClear" aria-label="ล้างคำค้น">×</button>
+      <button type="submit">ค้นหา</button>
+    </div>
+  </form>
+  <div class="topics big" id="topics" role="group" aria-label="เลือกหัวข้อที่ค้น">
+    <button type="button" class="card tcard on" data-topic="cases" aria-pressed="true">
+      <span class="ico" style="background:#E8EEF6"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 006 0L5 7zM19 7l-3 6a3 3 0 006 0l-3-6zM8 21h8"/></svg></span>
+      <span class="tt"><b>ค้นหาผลคดี</b><small>ใส่ชื่อผู้ต้องหา / ผู้เสียหาย / เลขคดี</small></span>
+    </button>
+    <button type="button" class="card tcard" data-topic="vil" aria-pressed="false">
+      <span class="ico" style="background:#FBF3DC"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A6A0F" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/></svg></span>
+      <span class="tt"><b>ตำบล/หมู่บ้าน</b><small>ผู้ใหญ่บ้าน พร้อมเบอร์โทร กดโทรได้เลย</small></span>
+    </button>
+    <button type="button" class="card tcard y" data-topic="youth" aria-pressed="false">
+      <span class="ico" style="background:#F3E3E8"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4A1D2E" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.3 5.5 5.8"/></svg></span>
+      <span class="tt"><b>ข้อมูลวัยใส</b><small>กลุ่มเสี่ยง ผู้ต้องสงสัย บันทึกพฤติกรรม</small></span>
+    </button>
+  </div>
+  <main id="main"></main>
+</div></div>
+
+<!-- ผู้ดูแล -->
+<div id="admin" class="screen hide"><div class="wrap">
+  <div class="atop">
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="adminBack" aria-label="กลับ" style="width:44px;height:44px;background:transparent;border:0;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><b style="font-size:18px">ผู้ดูแลระบบ</b><div style="font-size:13px;color:var(--gold)">ผู้กองท็อป</div></div>
+    </div>
+    <div class="atabs">
+      <button class="atab on" data-at="pending">รออนุมัติ</button>
+      <button class="atab" data-at="users">ผู้ใช้</button>
+      <button class="atab" data-at="logs">ประวัติเข้าใช้</button>
+      <button class="atab" data-at="edits">ประวัติแก้ไข</button>
+      <button class="atab" data-at="import">เพิ่ม PDF</button>
+    </div>
+  </div>
+  <main id="amain"></main>
+</div></div>
+
+<div id="sheetRoot"></div>
+
+<script>window.__API="https://script.google.com/macros/s/AKfycbw3-MAWuwTXuw8SvDQbTIhowcgfMoqfiqYdY2u6NwuURbhjU7EHpu4mlNKUnDdyy9AyZw/exec";window.__K=((new URLSearchParams(location.search)).get('k')||'').replace(/[^0-9a-f]/gi,'').slice(0,80);window.__APP_URL=location.origin+location.pathname;</script>
+<script>/* ตัวอ่านไฟล์ PDF ผลคดี — ใช้ได้ทั้งในเบราว์เซอร์และ node
+   รับหน้าเป็น {items:[{x,y,w,str}]} (พิกัดตามมุมมองหน้า: y เพิ่มลงล่าง) แล้วคืนรายการคดี */
+(function (root) {
+  'use strict';
+
+  var FIX = { 'É': '่', 'Ê': '้', 'Ë': '๊', 'Ì': '๋', 'Í': '์' };
+  function fixText(s) {
+    return String(s || '')
+      .replace(/[É-Í]/g, function (c) { return FIX[c]; })
+      .replace(/ํา/g, 'ำ')
+      .replace(/ํ\s+า/g, 'ำ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function isThai(ch) { return ch >= '฀' && ch <= '๿'; }
+  function joinLines(lines, mode) {
+    var out = '';
+    lines.forEach(function (l) {
+      l = l.trim();
+      if (!l) return;
+      if (!out) { out = l; return; }
+      if (mode === 'tight') out += l;
+      else if (mode === 'space') out += ' ' + l;
+      else out += (isThai(out[out.length - 1]) && isThai(l[0])) ? l : ' ' + l;
+    });
+    return out.replace(/\s+/g, ' ').trim();
+  }
+  var CASE_RE = /[0-9๐-๙]+\s*\/\s*[0-9๐-๙]{2,4}/;
+
+  /* ---------- ตาราง อ.ก.39ก และ CRIMES ---------- */
+  var TABLES = {
+    s4: {
+      label: 'ผลคดีฟ้องอาญา (ส.4)',
+      cols: [['no', 'คดีที่'], ['recv', 'เลขรับที่'], ['sue', 'เลขฟ้องที่'], ['victim', 'ผู้เสียหาย'], ['suspect', 'ผู้ต้องหา'], ['charge', 'ข้อหา'], ['black', 'คดีดำ'], ['red', 'คดีแดง'], ['date', 'วันพิพากษา'], ['verdict', 'คำพิพากษา']],
+      start: 'black'
+    },
+    vaja: {
+      label: 'ฟ้องวาจา',
+      cols: [['no', 'คดีที่'], ['recv', 'เลขรับที่'], ['victim', 'ผู้เสียหาย'], ['suspect', 'ผู้ต้องหา'], ['charge', 'ข้อหา'], ['black', 'คดีดำ'], ['red', 'คดีแดง'], ['date', 'วันพิพากษา'], ['verdict', 'คำพิพากษา']],
+      start: 'black'
+    },
+    s4b: {
+      label: 'ผลคดีฟ้องอาญา (ส.4)',
+      cols: [['no', 'คดีที่'], ['recv', 'เลขรับที่'], ['victim', 'ผู้เสียหาย'], ['suspect', 'ผู้ต้องหา'], ['charge', 'ข้อหา'], ['black', 'คดีดำ'], ['red', 'คดีแดง'], ['date', 'วันพิพากษา'], ['verdict', 'คำพิพากษา']],
+      start: 'black'
+    },
+    crimes: {
+      label: 'เมาขับ (CRIMES)',
+      cols: [['no', 'เลขคดี'], ['unit', 'หน่วยงาน'], ['date', 'วันที่รับคำร้องทุกข์'], ['incident', 'วันที่เกิดเหตุ'], ['victim', 'ผู้แจ้ง'], ['suspect', 'ผู้ต้องหา'], ['officer', 'พงส.'], ['charge', 'ข้อหา']],
+      start: 'no'
+    }
+  };
+  var JOIN = { no: 'tight', recv: 'tight', sue: 'tight', black: 'tight', red: 'tight', victim: 'space', suspect: 'space', officer: 'space', unit: 'space', date: 'space', incident: 'space' };
+
+
+  var TITLE_RE = /^(นาย|นาง|นางสาว|น\.ส\.|ด\.ช\.|ด\.ญ\.|เด็ก|MR|MRS|MS|MISS|Mr|Mrs|Ms|Miss|บริษัท|ห้าง|พระ|สามเณร|ว่าที่|ส\.ต|จ\.ส\.ต|ด\.ต|ร\.ต|พ\.ต|นักโทษ)/;
+  function unfinished(v) { v = (v || '').trim(); return !v || !/(\.\/|\.|\/)\s*$/.test(v); }
+  function isContinuation(prev, r) {
+    if (!r.black || prev.black !== r.black || (prev.red || '') !== (r.red || '')) return false;
+    if (r.suspect && r.suspect === prev.suspect) return true;
+    if (!r.suspect || !TITLE_RE.test(r.suspect)) return true;
+    return unfinished(prev.verdict) && !/^(จำเลย|พิพากษา)/.test(r.verdict || '');
+  }
+  function mergeInto(prev, r) {
+    Object.keys(r).forEach(function (k) {
+      var a = prev[k] || '', b = r[k] || '';
+      if (!b || a === b || a.slice(-b.length) === b) return;
+      if (k === 'black' || k === 'red' || k === 'date') { if (!a) prev[k] = b; return; }
+      prev[k] = a ? joinLines([a, b], JOIN[k] || 'auto') : b;
+    });
+  }
+
+  function detect(text) {
+    if (/สารบบย่อคดีอาญา/.test(text)) return 'sarabob';
+    if (/เลขคดี/.test(text) && /วันที่รับคำร้องทุกข์/.test(text)) return 'crimes';
+    if (/อ\.ก\.39/.test(text) && /เลขฟ้องที่/.test(text)) return 's4';
+    if (/อ\.ก\.39/.test(text) && /ด้วยวาจา/.test(text)) return 'vaja';
+    if (/อ\.ก\.39/.test(text)) return 's4b';
+    return null;
+  }
+
+  function findHeader(items, def) {
+    var heads = [];
+    for (var c = 0; c < def.cols.length; c++) {
+      var lab = def.cols[c][1], hit = null;
+      for (var i = 0; i < items.length; i++) if (items[i].str.trim() === lab) { hit = items[i]; break; }
+      if (!hit) return null;
+      heads.push({ key: def.cols[c][0], cx: hit.x + hit.w / 2, x: hit.x, y: hit.y });
+    }
+    var hy = heads.reduce(function (m, h) { return Math.max(m, h.y); }, 0);
+    return { heads: heads, y: hy };
+  }
+
+  function layoutFromHeader(items, hdr) {
+    var heads = hdr.heads, below = items.filter(function (it) { return it.y > hdr.y + 4; });
+    var lefts = heads.map(function () { return []; });
+    below.forEach(function (it) {
+      var cx = it.x + it.w / 2, best = 0, bd = 1e9;
+      heads.forEach(function (h, k) { var d = Math.abs(h.cx - cx); if (d < bd) { bd = d; best = k; } });
+      if (it.w > 25) lefts[best].push(it.x);
+    });
+    var L = heads.map(function (h, k) {
+      var xs = lefts[k].sort(function (a, b) { return a - b; });
+      if (!xs.length) return h.x;
+      var v = xs[Math.floor(xs.length * 0.1)];
+      return Math.min(v, h.x);
+    });
+    for (var k = 1; k < L.length; k++) if (L[k] <= L[k - 1]) L[k] = L[k - 1] + 10;
+    return { keys: heads.map(function (h) { return h.key; }), lefts: L, headerY: hdr.y };
+  }
+
+  function colOf(layout, x) {
+    var L = layout.lefts, k = 0;
+    for (var i = 1; i < L.length; i++) if (x >= L[i] - 9) k = i;
+    return k;
+  }
+
+  function parseTablePage(items, def, layout) {
+    var L = layout.lefts, split = [];
+    items.forEach(function (it) {
+      var c0 = colOf(layout, it.x), next = L[c0 + 1];
+      if (next === undefined || it.x + it.w <= next + 4 || it.str.indexOf(' ') < 0) { split.push(it); return; }
+      var str = it.str, n = str.length, re = /\S+/g, m;
+      while ((m = re.exec(str))) split.push({ x: it.x + it.w * (m.index / n), y: it.y, w: it.w * (m[0].length / n), str: m[0] });
+    });
+    items = split;
+    var body = items.filter(function (it) { return it.y > layout.headerY + 4 && !/^หน้าที่\s*\d+$/.test(it.str.trim()) && !/^วันที่พิมพ์/.test(it.str.trim()) && !/^รวมคดีทั้งสิ้น/.test(it.str.trim()); });
+    var si = layout.keys.indexOf(def.start);
+    var starts = [];
+    var ni = layout.keys.indexOf('no');
+    if (ni >= 0 && ni !== si) {
+      var nc = body.filter(function (it) { return colOf(layout, it.x) === ni; }).sort(function (a, b) { return a.y - b.y; });
+      nc.forEach(function (it, k) {
+        if (!/^[0-9๐-๙]+\s*\/\s*[0-9๐-๙]{2,4}/.test(it.str.trim())) return;
+        var p = nc[k - 1];
+        if (p && it.y - p.y < 20) {
+          if (!CASE_RE.test(p.str)) { starts.push(p.y); return; }
+          if (!/[0-9๐-๙]\s*$/.test(p.str)) return;
+        }
+        starts.push(it.y);
+      });
+    }
+    var sc = body.filter(function (it) { return colOf(layout, it.x) === si; }).sort(function (a, b) { return a.y - b.y; });
+    sc.forEach(function (it, k) {
+      if (!CASE_RE.test(it.str)) return;
+      var p = sc[k - 1];
+      if (p && it.y - p.y < 20 && !CASE_RE.test(p.str)) { starts.push(p.y); return; }
+      starts.push(it.y);
+    });
+    starts.sort(function (a, b) { return a - b; });
+    var uniq = [];
+    starts.forEach(function (y) { if (!uniq.length || y - uniq[uniq.length - 1] > 6) uniq.push(y); });
+    if (!uniq.length) uniq = [];
+    var mk = function () { var o = {}; layout.keys.forEach(function (k) { o[k] = []; }); return o; };
+    var recs = uniq.map(mk);
+    var orphanRec = mk(), orphan = [];
+    body.forEach(function (it) {
+      var r = -1;
+      for (var i = 0; i < uniq.length; i++) if (it.y >= uniq[i] - 4) r = i;
+      if (r < 0) { orphan.push(it); orphanRec[layout.keys[colOf(layout, it.x)]].push(it); return; }
+      recs[r][layout.keys[colOf(layout, it.x)]].push(it);
+    });
+    var build = function (o) {
+      var rec = {};
+      layout.keys.forEach(function (k) {
+        var its = o[k].sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); });
+        var lines = [], ly = null;
+        its.forEach(function (it) {
+          if (ly !== null && Math.abs(it.y - ly) <= 3) lines[lines.length - 1] += ' ' + it.str;
+          else { lines.push(it.str); ly = it.y; }
+        });
+        rec[k] = fixText(joinLines(lines.map(fixText), JOIN[k] || 'auto'));
+      });
+      return rec;
+    };
+    return { recs: recs.map(build), orphan: orphan.length ? build(orphanRec) : null };
+  }
+
+  /* ---------- สารบบย่อคดีอาญา ---------- */
+  var SB_LABELS = [['black', /^หมายเลขดำที่$/], ['charge', /^ข้อหา$/], ['date', /^วันที่รับฟ้อง$/], ['plaintiff', /^โจทก์$/], ['suspect', /^จำเลย$/], ['detail', /^รายละเอียดจำเลย$/], ['claim', /^สารบบความ$/], ['verdict', /^คำพิพากษา$/]];
+  function sbLines(items) {
+    var its = items.map(function (it) { return { x: it.x, y: it.y, w: it.w, str: fixText(it.str) }; }).filter(function (it) { return it.str; });
+    its.sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); });
+    var lines = [];
+    its.forEach(function (it) {
+      var L = lines[lines.length - 1];
+      if (L && Math.abs(it.y - L.y) <= 4) L.items.push(it); else lines.push({ y: it.y, items: [it] });
+    });
+    lines.forEach(function (L) { L.items.sort(function (a, b) { return a.x - b.x; }); });
+    return lines;
+  }
+  function textOf(items) {
+    var s = '', prev = null;
+    items.forEach(function (it) {
+      if (prev && it.x - (prev.x + prev.w) > 2.5) s += ' ';
+      s += it.str; prev = it;
+    });
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  function SarabobState() { this.cur = null; this.field = null; this.out = []; }
+  SarabobState.prototype.page = function (items) {
+    var self = this;
+    sbLines(items).forEach(function (L) {
+      var first = L.items[0], ftxt = first.str.replace(/\s+/g, '');
+      if (/^ข้อมูลสารบบย่อคดีอาญา/.test(ftxt) || /^เขตพื้นที่/.test(ftxt) || /^หน้า\s*\d/.test(ftxt)) return;
+      var whole = L.items.map(function (i) { return i.str; }).join(' ');
+      if (/\+\+\+|เอกสารฉบับนี้ใช้สำหรับ|หน้า\s*\d+\s*จาก\s*\d+/.test(whole)) return;
+      var all = L.items;
+      var labIdx = -1, labKey = null;
+      for (var j = 0; j < all.length && all[j].x < 118; j++) {
+        var t = all[j].str.replace(/\s+/g, '');
+        for (var q = 0; q < SB_LABELS.length; q++) if (SB_LABELS[q][1].test(t)) { labIdx = j; labKey = SB_LABELS[q][0]; }
+      }
+      if (labKey === 'black') {
+        self.cur = { black: '', red: '', kind: '', charge: [], date: [], plaintiff: [], suspect: [], detail: [], claim: [], verdict: [] };
+        self.out.push(self.cur);
+        var seg = 'black', buf = { black: [], red: [], kind: [] };
+        all.forEach(function (it, k) {
+          var t = it.str.replace(/\s+/g, '');
+          if (/^หมายเลขดำที่$/.test(t)) { seg = 'black'; return; }
+          if (/^หมายเลขแดงที่$/.test(t)) { seg = 'red'; return; }
+          if (/^ความ$/.test(t)) { seg = 'kind'; return; }
+          buf[seg].push(it.str);
+        });
+        self.cur.black = buf.black.join('').replace(/\s+/g, '');
+        self.cur.red = buf.red.join('').replace(/\s+/g, '');
+        self.cur.kind = buf.kind.join(' ');
+        self.field = null;
+        return;
+      }
+      if (!self.cur) return;
+      var vals = labKey ? all.slice(labIdx + 1) : all;
+      if (labKey) self.field = labKey;
+      if (!self.field || !vals.length) return;
+      self.cur[self.field].push(textOf(vals));
+    });
+  };
+  SarabobState.prototype.finish = function () {
+    return this.out.map(function (r) {
+      var details = r.detail.map(function (s) { return s.replace(/\b\d{13}\b/g, '').trim(); }).filter(Boolean);
+      return {
+        black: r.black, red: r.red, kind: r.kind,
+        charge: joinLines(r.charge, 'auto'), date: joinLines(r.date, 'space'),
+        victim: joinLines(r.plaintiff, 'space'), suspect: joinLines(r.suspect, 'space'),
+        others: Array.from(new Set(details)).join(' / '),
+        claim: joinLines(r.claim, 'auto'), verdict: joinLines(r.verdict, 'auto').replace(/\s*วันที่ตัดสิน.*$/, ''),
+        judged: ((joinLines(r.verdict, 'auto').match(/วันที่ตัดสิน\s*([0-9]{1,2}\s*\S+?\s*[0-9]{4})/) || [])[1] || '')
+      };
+    });
+  };
+
+  /* ---------- สรุปผลคำพิพากษา ---------- */
+  function th2ar(s) { return String(s || '').replace(/[๐-๙]/g, function (c) { return String(c.charCodeAt(0) - 0x0E50); }); }
+  function summarize(verdict) {
+    var v = th2ar(verdict || '').replace(/\s+/g, ' ');
+    v = v.replace(/(ส่วน(?:คำขอ|ที่โจทก์ขอ|ที่ขอ)).*$/, '').replace(/ที่รอการลงโทษไว้ใน[^ ]*/g, ' ');
+    if (!v) return { summary: '', status: '' };
+    if (/ยกฟ้อง/.test(v) && !/จำคุก|ปรับ/.test(v.replace(/ยกฟ้อง.*/, ''))) return { summary: 'ยกฟ้อง', status: 'ยกฟ้อง' };
+    var parts = [], status = '';
+    var m = v.match(/(?:คงจำคุก|รวมจำคุก|เป็นจำคุก|คงจำ)(?:จำเลย)?(?:คนละ)?\s*([0-9]+\s*(?:ปี|เดือน|วัน)(?:\s*[0-9]+\s*(?:เดือน|วัน))*)/g);
+    var jail = m ? m[m.length - 1].replace(/^(?:คงจำคุก|รวมจำคุก|เป็นจำคุก|คงจำ)(?:จำเลย)?(?:คนละ)?\s*/, '') : null;
+    if (!jail) { var j2 = v.match(/จำคุก(?:คนละ)?\s*([0-9]+\s*(?:ปี|เดือน|วัน)(?:\s*[0-9]+\s*(?:เดือน|วัน))*)/); if (j2) jail = j2[1]; }
+    var fm = v.match(/(?:คงปรับ(?:จำเลย)?(?:คนละ)?|และปรับ|ปรับ(?:คนละ)?)\s*([0-9][0-9,]*)\s*บาท/g);
+    var fine = fm ? fm[fm.length - 1].replace(/^\D+/, '').replace(/\s*บาท$/, '') : null;
+    var noSus = /(ไม่มีเหตุ|ไม่)รอการลงโทษ/.test(v);
+    var sus = noSus ? null : v.match(/(?:รอการลงโทษ|รอการ\s*ลงโทษ|รอการล\.โทษ|รอไว้|ให้รอ|จำคุกรอ|รอการลงโทษไว้)[^0-9\-]{0,18}([0-9]+)\s*(?:ปี)?/);
+    if (jail) parts.push('จำคุก ' + jail.replace(/\s+/g, ' '));
+    if (fine) parts.push('ปรับ ' + Number(fine.replace(/,/g, '')).toLocaleString('en-US') + ' บาท');
+    if (sus && jail) parts.push('รอลงอาญา ' + sus[1] + ' ปี');
+    if (/บวกโทษจำคุก/.test(v) && !/ไม่อาจบวกโทษ/.test(v)) parts.push('บวกโทษคดีเดิม');
+    if (/นับโทษ.{0,20}ต่อ/.test(v)) parts.push('นับโทษต่อ');
+    if (jail && !sus) status = 'จำคุก'; else if (jail && sus) status = 'รอลงอาญา'; else if (fine) status = 'ปรับ';
+    else if (/จำหน่ายคดี/.test(v)) { status = 'จำหน่ายคดี'; parts.push('จำหน่ายคดี'); }
+    if (/จำเลยที่\s*[0-9]|จำเลยนอกนั้น|จำเลยอื่น|ส่วนจำเลย/.test(v)) {
+      return { summary: 'จำเลยหลายคน โทษอาจต่างกัน · ดูคำพิพากษาเต็ม', status: 'หลายจำเลย' };
+    }
+    return { summary: parts.join(' · '), status: status };
+  }
+
+  /* ---------- ตัวขับหลัก ---------- */
+  function Parser(sourceName) {
+    this.source = sourceName || '';
+    this.fmt = null; this.layout = null; this.records = []; this.sb = null; this.meta = '';
+    this.pending = null;
+  }
+  Parser.prototype.page = function (items) {
+    if (!this.fmt) {
+      var t = items.map(function (i) { return i.str; }).join(' ');
+      this.fmt = detect(fixText(t));
+      if (!this.fmt) return false;
+      if (this.fmt === 'sarabob') this.sb = new SarabobState();
+      var mm = fixText(t).match(/ตั้งแต่\s*[^\n]{0,40}?ถึง\s*[0-9]+\s*\S+\s*[0-9]{4}/) || fixText(t).match(/ปีคดี:\s*[0-9]{4}/);
+      this.meta = mm ? mm[0] : '';
+    }
+    if (this.fmt === 'sarabob') { this.sb.page(items); return true; }
+    var def = TABLES[this.fmt];
+    var hdr = findHeader(items, def);
+    var lay;
+    if (hdr) { this.layout = layoutFromHeader(items, hdr); lay = this.layout; }
+    if (!this.layout) return true;
+    if (!hdr) {
+      var top = -1e9;
+      items.forEach(function (it) { if (/^(หน้าที่|วันที่พิมพ์|เงื่อนไขการค้น|0:00 น\.|อ\.ก\.39|ตั้งแต่|หน่วยงาน)/.test(it.str.trim()) && it.y < 160) top = Math.max(top, it.y); });
+      lay = { keys: this.layout.keys, lefts: this.layout.lefts, headerY: top };
+    }
+    var res = parseTablePage(items, def, lay);
+    var self = this;
+    if (res.orphan && self.records.length) {
+      var lastR = self.records[self.records.length - 1];
+      if (res.orphan.no && lastR.no && res.orphan.no.indexOf(lastR.no) !== 0 && res.orphan.suspect && TITLE_RE.test(res.orphan.suspect)) self.records.push(res.orphan);
+      else mergeInto(lastR, res.orphan);
+    }
+    res.recs.forEach(function (r, idx) {
+      var prev = self.records[self.records.length - 1];
+      if (idx === 0 && prev && isContinuation(prev, r)) { mergeInto(prev, r); return; }
+      self.records.push(r);
+    });
+    return true;
+  };
+  Parser.prototype.finish = function () {
+    var fmt = this.fmt, src = this.source, label = fmt ? (fmt === 'sarabob' ? 'สารบบย่อคดีอาญา' : TABLES[fmt].label) : '';
+    var raw = fmt === 'sarabob' ? this.sb.finish() : this.records;
+    var merged = [], byKey = {};
+    raw.forEach(function (r) {
+      var key = [fmt === 's4b' ? 's4' : fmt, r.no || '', r.black || '', r.red || '', (r.suspect || '').replace(/\s+/g, '')].join('|');
+      var prev = byKey[key];
+      if (prev) {
+        ['verdict', 'claim'].forEach(function (k) {
+          if (r[k] && prev[k].indexOf(r[k]) < 0) prev[k] = joinLines([prev[k], r[k]], 'auto');
+        });
+        return;
+      }
+      var o = { fmt: fmt === 's4b' ? 's4' : fmt, kind: label, source: src, no: r.no || '', recv: r.recv || '', sue: r.sue || '', victim: r.victim || '', suspect: r.suspect || '',
+        charge: r.charge || '', black: r.black || '', red: r.red || '', date: r.date || '', verdict: r.verdict || '', claim: r.claim || '',
+        officer: r.officer || '', others: r.others || '', incident: r.incident || '', judged: r.judged || '', key: key };
+      if (fmt === 'crimes') {
+        if (!o.suspect) {
+          var mv = o.victim.match(/^(.*?)\s*([0-9]\)\s*(?:นาย|นาง|นางสาว|น\.ส\.|ด\.ช\.|ด\.ญ\.)\s.*)$/);
+          if (mv && mv[1]) { o.victim = mv[1]; o.suspect = mv[2]; }
+        }
+        o.suspect = o.suspect.replace(/^\d+\)\s*/, '').replace(/\s+\d+\)\s*/g, ' / ');
+        o.victim = o.victim.replace(/^\d+\)\s*/, '').replace(/\s+\d+\)\s*/g, ' / ');
+        o.charge = o.charge.replace(/^\d+\)\s*/, '');
+      }
+      byKey[key] = o; merged.push(o);
+    });
+    merged.forEach(function (o) {
+      var s = summarize(o.verdict);
+      o.summary = s.summary; o.status = s.status;
+      if (fmt === 'crimes') { o.summary = 'ยังไม่มีผลคดีในรายงานนี้'; o.status = 'รับแจ้ง'; }
+      var y = (o.black.match(/\/\s*([0-9]{2,4})/) || o.no.match(/\/\s*([0-9]{2,4})/) || o.date.match(/(25[0-9]{2})/) || [])[1] || '';
+      if (y.length === 2) y = '25' + y;
+      o.year = y;
+    });
+    return { format: fmt, label: label, meta: this.meta, records: merged };
+  };
+
+  /* แปลงหน้า pdf.js เป็น items (ใช้ร่วมกันทั้ง node และเบราว์เซอร์) */
+  function pageItems(pdfjs, page, tc) {
+    var vp = page.getViewport({ scale: 1 });
+    var out = [];
+    tc.items.forEach(function (it) {
+      if (!it.str || !it.str.trim()) return;
+      var t = pdfjs.Util.transform(vp.transform, it.transform);
+      var rot = page.rotate % 180 !== 0;
+      out.push({ x: t[4], y: t[5], w: it.width * (rot ? 1 : 1), str: it.str });
+    });
+    return out;
+  }
+
+  var api = { Parser: Parser, pageItems: pageItems, summarize: summarize, fixText: fixText, detect: detect };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.CaseParser = api;
+})(typeof self !== 'undefined' ? self : this);
+</script>
 <script>
 (function(){
-  /* ลิงก์แอปหลัก (ไม่มีรหัสส่วนตัว) */
-  var APP='https://script.google.com/macros/s/AKfycbw3-MAWuwTXuw8SvDQbTIhowcgfMoqfiqYdY2u6NwuURbhjU7EHpu4mlNKUnDdyy9AyZw/exec';
-  var qs=new URLSearchParams(location.search);
-  var k=(qs.get('k')||'').replace(/[^0-9a-f]/gi,'').slice(0,80);
-  function store(v){try{if(v===undefined)return localStorage.getItem('ysnt_k')||'';localStorage.setItem('ysnt_k',v);}catch(e){return '';}}
-  if(!k)k=store();
-  var target=APP+(k?'?k='+k:'');
-  document.getElementById('go').href=target;
+'use strict';
+var TOKEN_KEY='ysnt_token', RECENT_KEY='ysnt_recent';
+var S={token:null,me:null,villages:[],topic:'cases',selT:null,lastQ:'',results:null,admin:null,atab:'pending',isAdmin:false};
+var ICON_PEN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>';
+var $=function(id){return document.getElementById(id);};
 
-  /* เปิดจากไอคอนบนหน้าจอ → เข้าแอปทันที */
-  var standalone=window.navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
-  if(standalone){document.getElementById('page').innerHTML='<div class="logo" style="margin-top:30vh"><img src="logo.png" alt=""></div><p class="sub">กำลังเปิดแอป…</p>';location.replace(target);return;}
+/* ---------- ตัวช่วย ---------- */
+function h(tag,attrs){
+  var el=document.createElement(tag); attrs=attrs||{};
+  Object.keys(attrs).forEach(function(k){
+    var v=attrs[k]; if(v==null||v===false)return;
+    if(k==='text')el.textContent=v; else if(k==='html')el.innerHTML=v;
+    else if(k==='class')el.className=v; else if(k==='style')el.style.cssText=v;
+    else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v); else el.setAttribute(k,v);
+  });
+  function add(x){ if(x==null||x===false)return; if(Array.isArray(x)){x.forEach(add);return;} el.appendChild(typeof x==='string'?document.createTextNode(x):x); }
+  for(var i=2;i<arguments.length;i++)add(arguments[i]);
+  return el;
+}
+function clear(el){while(el.firstChild)el.removeChild(el.firstChild);return el;}
+function api(fn){var args=[].slice.call(arguments,1);
+  return fetch(window.__API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args}),redirect:'follow'})
+  .then(function(r){if(!r.ok)throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ('+r.status+')');return r.json();},function(){throw new Error('ไม่มีอินเทอร์เน็ต หรือเชื่อมต่อเซิร์ฟเวอร์ไม่ได้');})
+  .then(function(j){if(!j.ok)throw new Error(j.error);return j.data;});}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){return null;}}
+function device(){var u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'อื่นๆ';
+  var b=/Edg\//.test(u)?'Edge':/Line\//.test(u)?'LINE':/CriOS|Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':/Firefox/.test(u)?'Firefox':'';return (os+' '+b).trim();}
+function toast(msg){var t=h('div',{class:'toast',text:msg});document.body.appendChild(t);setTimeout(function(){t.remove();},2600);}
+function show(id){['boot','reg','wait','app','admin'].forEach(function(x){$(x).classList.toggle('hide',x!==id);});window.scrollTo(0,0);}
+function errMsg(e){var m=(e&&e.message)||String(e);if(/NOT_APPROVED/.test(m))return 'สิทธิ์ใช้งานของเครื่องนี้ถูกระงับหรือยังไม่อนุมัติ';if(/NOT_ADMIN/.test(m))return 'ต้องเป็นผู้ดูแลเท่านั้น';return m.replace(/^Error:\s*/,'');}
+function onApiErr(e){var m=(e&&e.message)||'';if(/NOT_APPROVED/.test(m)){boot();return;}toast(errMsg(e));}
+function normQ(s){return String(s||'').replace(/[๐-๙]/g,function(c){return String(c.charCodeAt(0)-0x0E50);}).replace(/\s+/g,'').toLowerCase();}
+function pillClass(st){return st==='จำคุก'?'p-jail':st==='รอลงอาญา'?'p-sus':st==='ปรับ'?'p-fine':st==='ยกฟ้อง'?'p-free':'p-other';}
+var ICON_PHONE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>';
 
-  var isAndroid=/android/i.test(navigator.userAgent);
-  function setOS(os){[].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-os')===os?'true':'false');});
-    [].forEach.call(document.querySelectorAll('ol[data-for]'),function(o){o.classList.toggle('hide',o.getAttribute('data-for')!==os);});}
-  [].forEach.call(document.querySelectorAll('.tabs button'),function(b){b.onclick=function(){setOS(b.getAttribute('data-os'));};});
-  setOS(isAndroid?'android':'ios');
+/* ---------- เริ่มต้น ---------- */
+function boot(){
+  show('boot');
+  /* เปิดจากลิงก์ส่วนตัว (?k=…) ใช้รหัสจากลิงก์ก่อน เผื่อเครื่องล้างข้อมูลที่จำไว้ */
+  var urlK=window.__K||'';
+  S.token=urlK||store(TOKEN_KEY);
+  if(!S.token){show('reg');return;}
+  var slow=setTimeout(function(){if(!$('boot').classList.contains('hide'))$('bootMsg').textContent='กำลังเชื่อมต่อ… ครั้งแรกหลังอัปเดตอาจใช้เวลา 10–20 วินาที';},6000);
+  var dead=setTimeout(function(){if(!$('boot').classList.contains('hide'))window.__bootErr('เซิร์ฟเวอร์ไม่ตอบกลับ ตรวจสอบอินเทอร์เน็ต แล้วกดลองใหม่');},45000);
+  api('getState',S.token,device()).then(function(st){
+    clearTimeout(slow);clearTimeout(dead);$('bootMsg').textContent='';
+    if(st.status==='none'){
+      if(urlK&&store(TOKEN_KEY)&&store(TOKEN_KEY)!==urlK){window.__K='';boot();return;}
+      store(TOKEN_KEY,null);S.token=null;show('reg');return;}
+    S.me=st;
+    store(TOKEN_KEY,S.token);rememberUrl();
+    if(st.status!=='อนุมัติ'){showWait(st);return;}
+    S.villages=st.villages||[];
+    clear($('who'));$('who').appendChild(document.createTextNode('เข้าใช้ในชื่อ '+st.name+' · '));
+    $('who').appendChild(h('button',{style:'background:transparent;border:0;color:#E2B93B;font-size:13px;text-decoration:underline;padding:4px 0',text:'ลิงก์เข้าแอปของฉัน',onclick:showLink}));
+    var isAdmin=st.role==='ผู้ดูแล';S.isAdmin=isAdmin;
+    $('adminBtn').classList.toggle('hide',!isAdmin);
+    $('adminBadge').classList.toggle('hide',!st.pending);$('adminBadge').textContent=st.pending||'';
+    show('app');setTopic(S.topic,true);
+  }).catch(function(e){clearTimeout(slow);clearTimeout(dead);show('wait');$('waitTitle').textContent='เชื่อมต่อไม่ได้';$('waitText').textContent='ตรวจสอบอินเทอร์เน็ต แล้วกดตรวจสอบอีกครั้ง ('+errMsg(e)+')';clear($('waitInfo'));});
+}
+/* ใส่รหัสลงในลิงก์บนแถบที่อยู่ ให้ "เพิ่มไปยังหน้าจอโฮม" / บุ๊กมาร์ก จำเครื่องนี้ไว้ตลอด */
+function rememberUrl(){try{history.replaceState(null,'',location.pathname+'?k='+S.token);}catch(e){}}
+function myLink(){return (window.__APP_URL||'')+'?k='+S.token;}
+function showLink(){
+  openSheet('ลิงก์เข้าแอปของฉัน',function(sh,close){
+    sh.appendChild(sheetHead('ลิงก์เข้าแอปของฉัน',close));
+    sh.appendChild(h('p',{style:'font-size:15px;line-height:1.6;color:var(--ink2)',text:'ใช้ลิงก์นี้เปิดแอป จะเข้าได้ทันทีโดยไม่ต้องลงทะเบียนอีก เหมาะสำหรับทำไอคอนบนหน้าจอโทรศัพท์หรือแอปคำสั่งลัด'}));
+    sh.appendChild(h('div',{class:'verdict',style:'word-break:break-all;font-size:13px',text:myLink()}));
+    sh.appendChild(h('div',{class:'secret',style:'margin-top:10px',text:'ลิงก์นี้เป็นของคุณคนเดียว ห้ามส่งให้คนอื่น ใครได้ลิงก์ไปจะเข้าแอปในชื่อคุณ'}));
+    sh.appendChild(h('div',{class:'row',style:'margin-top:14px'},h('button',{class:'btn',style:'flex:1',text:'คัดลอกลิงก์',onclick:function(){copyText(myLink());}}),h('button',{class:'btn ghost',text:'ปิด',onclick:close})));
+  });
+}
+function showWait(st){
+  show('wait');
+  var t={'รออนุมัติ':['ส่งคำขอแล้ว รอการยืนยัน','ผู้กองท็อปจะเห็นคำขอของคุณในแอป\nอนุมัติแล้วเข้าแอปได้ทันที ไม่ต้องใส่รหัส'],
+    'ไม่อนุมัติ':['คำขอไม่ได้รับการอนุมัติ','หากคิดว่าผิดพลาด กรุณาติดต่อผู้กองท็อปโดยตรง'],
+    'ระงับ':['เครื่องนี้ถูกระงับการใช้งาน','ติดต่อผู้กองท็อป หากต้องการใช้งานอีกครั้ง']}[st.status]||['รอการยืนยัน',''];
+  $('waitTitle').textContent=t[0];$('waitText').style.whiteSpace='pre-line';$('waitText').textContent=t[1];
+  var box=clear($('waitInfo'));
+  [['ชื่อ',st.name],['ตำแหน่ง',st.position||'-'],['ส่งคำขอเมื่อ',st.requested||'-'],['สถานะ',st.status]].forEach(function(r){
+    box.appendChild(h('div',{style:'display:flex;justify-content:space-between;gap:10px;padding:4px 0'},h('span',{style:'color:var(--mute)',text:r[0]}),h('b',{text:r[1]})));});
+}
+$('waitCheck').onclick=boot;
 
-  var msg=document.getElementById('msg');
-  if(k){msg.className='ok';msg.textContent='✓ บันทึกลิงก์ส่วนตัวแล้ว เพิ่มไอคอนลงหน้าจอได้เลย จะเข้าแอปได้ทันทีโดยไม่ต้องลงทะเบียน';}
-  document.getElementById('save').onclick=function(){
-    var v=document.getElementById('pl').value.trim(),m=v.match(/[?&]k=([0-9a-f]{20,80})/i);
-    if(!m||v.indexOf('/exec')<0){msg.className='err';msg.textContent='ลิงก์ไม่ถูกต้อง ต้องเป็นลิงก์ที่มี /exec?k= ต่อท้าย (กดคัดลอกจากปุ่ม "ลิงก์เข้าแอปของฉัน" ในแอป)';return;}
-    store(m[1]);
-    /* โหลดหน้าใหม่พร้อมรหัส ให้ไอคอนที่เพิ่มลงหน้าจอจำลิงก์นี้ไว้ */
-    location.replace(location.pathname+'?k='+m[1]);
-  };
+$('regForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var info={rank:$('rRank').value,first:$('rFirst').value.trim(),last:$('rLast').value.trim(),position:$('rPos').value.trim(),phone:$('rPhone').value.trim()};
+  if(!info.rank||!info.first||!info.last){$('regErr').textContent='กรุณาเลือกยศ และกรอกชื่อ-นามสกุล';return;}
+  if(info.phone.replace(/[^0-9]/g,'').length<9){$('regErr').textContent='กรุณากรอกเบอร์โทรให้ครบ';return;}
+  $('regBtn').disabled=true;$('regBtn').textContent='กำลังส่ง…';$('regErr').textContent='';
+  api('register',info,device()).then(function(r){store(TOKEN_KEY,r.token);boot();})
+  .catch(function(e){$('regErr').textContent=errMsg(e);})
+  .then(function(){$('regBtn').disabled=false;$('regBtn').textContent='ส่งคำขอเข้าใช้งาน';});
+});
+
+/* ---------- หน้าหลัก: ช่องค้นหาด้านบน + เลือกหัวข้อ 1 ผลคดี · 2 ผู้ใหญ่บ้าน · 3 ข้อมูลวัยใส ---------- */
+var TOPIC={cases:{short:'ผลคดี',label:'พิมพ์ชื่อคน หรือเลขคดี',ph:'เช่น ประเทือง / อ71/2569'},
+  vil:{short:'ตำบล/หมู่บ้าน',label:'พิมพ์ตำบล หมู่บ้าน หรือชื่อผู้ใหญ่บ้าน',ph:'เช่น หมู่ 2 ต.เดิด / ดู่ทุ่ง'},
+  youth:{short:'วัยใส',label:'พิมพ์ชื่อ ฉายา เลขบัตร หรือชื่อพ่อแม่',ph:'เช่น ภูมิพัฒน์ / ไอ้หนุ่ม'}};
+var tbtns=[].slice.call(document.querySelectorAll('.tcard'));
+tbtns.forEach(function(b){b.onclick=function(){setTopic(b.getAttribute('data-topic'));};});
+function setTopic(t,first){
+  S.topic=t;
+  tbtns.forEach(function(b){var on=b.getAttribute('data-topic')===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+  $('qLabel').textContent=TOPIC[t].label;$('q').placeholder=TOPIC[t].ph;
+  tbtns.forEach(function(b){var k=b.getAttribute('data-topic');b.querySelector('b').textContent=topicBig?({cases:'ค้นหาผลคดี',vil:'ตำบล/หมู่บ้าน',youth:'ข้อมูลวัยใส'})[k]:TOPIC[k].short;});
+  var q=$('q').value.trim();
+  if(t==='vil'){renderVillages(!first&&q.length>=2);return;}
+  if(q.length>=2&&!first)runSearch();else renderTopicHome();
+}
+var topicBig=true;
+function topicMode(){
+  /* ระหว่างแสดงผลค้นหา ซ่อนปุ่มหัวข้อ ให้เห็นแต่ผลที่ค้น · กด × ล้างคำค้นเพื่อกลับมาเลือกหัวข้อ */
+  var big=!$('q').value.trim();
+  topicBig=big;$('topics').className='topics big'+(big?'':' hide');
+  tbtns.forEach(function(b){var k=b.getAttribute('data-topic');b.querySelector('b').textContent=big?({cases:'ค้นหาผลคดี',vil:'ตำบล/หมู่บ้าน',youth:'ข้อมูลวัยใส'})[k]:TOPIC[k].short;});
+}
+new MutationObserver(function(){topicMode();}).observe($('main'),{childList:true});
+function renderTopicHome(){
+  if(S.topic==='vil'){renderVillages();return;}
+  if(S.topic==='youth'){youthSearch('');return;}
+  renderHome();
+}
+$('q').addEventListener('input',function(){
+  $('qClear').classList.toggle('hide',!$('q').value);
+  if(S.topic==='vil'){renderVillages();return;}
+  if(!$('q').value.trim())renderTopicHome();
+});
+$('qClear').onclick=function(){$('q').value='';$('qClear').classList.add('hide');S.results=null;renderTopicHome();$('q').focus();};
+$('sForm').addEventListener('submit',function(ev){ev.preventDefault();$('q').blur();runSearch();});
+$('adminBtn').onclick=openAdmin;
+
+function recent(){try{return JSON.parse(store(RECENT_KEY)||'[]');}catch(e){return [];}}
+function addRecent(q){var r=recent().filter(function(x){return x!==q;});r.unshift(q);store(RECENT_KEY,JSON.stringify(r.slice(0,8)));}
+
+function renderHome(){
+  var m=clear($('main'));
+  var r=recent();
+  if(r.length){m.appendChild(h('div',{class:'sec',style:'margin-top:0',text:'ค้นผลคดีล่าสุด'}));
+    m.appendChild(h('div',{class:'chips'},r.map(function(q){return h('button',{class:'chip',text:q,onclick:function(){$('q').value=q;$('qClear').classList.remove('hide');runSearch();}});})));}
+  else m.appendChild(h('div',{class:'empty',style:'padding:18px 10px',text:'พิมพ์ชื่อผู้ต้องหา ผู้เสียหาย หรือเลขคดี แล้วกดค้นหา'}));
+  var tset={};S.villages.forEach(function(v){tset[v.t]=1;});
+  m.appendChild(h('div',{class:'card stats'},
+    h('div',null,h('b',{text:(S.me.caseCount||0).toLocaleString('en-US')}),h('span',{text:'คดีในระบบ'})),
+    h('div',null,h('b',{text:String(Object.keys(tset).length)}),h('span',{text:'ตำบล'})),
+    h('div',null,h('b',{text:String(S.villages.length)}),h('span',{text:'หมู่บ้าน'}))));
+}
+
+/* แยกคำค้นหมู่บ้าน เช่น "หมู่ 2 ตำบลเดิด" "ม.2 ต.เดิด" "เดิด หมู่ 2" "บ้านนาคำ เดิด" */
+function parseVillageQuery(q){
+  var s=' '+String(q||'').replace(/[๐-๙]/g,function(c){return String(c.charCodeAt(0)-0x0E50);})+' ';
+  var out={moo:null,t:null,rest:'',explicit:false};
+  var m=s.match(/(?:หมู่ที่|หมู่|ม\.)\s*([0-9]{1,2})(?![0-9])/);
+  if(m){out.moo=String(Number(m[1]));out.explicit=true;s=s.replace(m[0],' ');}
+  var tlist=[];S.villages.forEach(function(v){if(tlist.indexOf(v.t)<0)tlist.push(v.t);});
+  tlist.sort(function(a,b){return b.length-a.length;});
+  var tm=s.match(/(?:ตำบล|ต\.)\s*([^\s0-9]+)/);
+  var ns=normQ(s);
+  for(var i=0;i<tlist.length;i++){
+    var tn=normQ(tlist[i]);
+    if(tm&&normQ(tm[1]).indexOf(tn)===0||(!tm&&ns.indexOf(tn)>=0&&ns.indexOf('บ้าน'+tn)<0)){
+      out.t=tlist[i];out.explicit=out.explicit||!!tm;
+      s=tm?s.replace(tm[0],' '):s.replace(new RegExp(tlist[i].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),' ');
+      break;
+    }
+  }
+  if(tm&&!out.t){out.explicit=true;out.rest=tm[1];s=s.replace(tm[0],' ');}
+  if(!out.moo&&out.t){var lone=s.match(/(?:^|\s)([0-9]{1,2})(?:\s|$)/);if(lone){out.moo=String(Number(lone[1]));s=s.replace(lone[0],' ');}}
+  s=s.replace(/อำเภอ\S*|อ\.\S*|จังหวัด\S*|จ\.\S*|ยโสธร|เมือง/g,' ');
+  out.rest=(out.rest+' '+s).replace(/\s+/g,' ').trim();
+  return out;
+}
+function villageMatches(q){
+  var n=normQ(q);if(!n)return [];
+  var p=parseVillageQuery(q);
+  if(p.moo||p.t){
+    var rn=normQ(p.rest).replace(/^บ้าน/,'');
+    return S.villages.filter(function(v){
+      if(p.t&&v.t!==p.t)return false;
+      if(p.moo&&String(Number(v.m))!==p.moo)return false;
+      if(rn&&normQ(v.v).indexOf(rn)<0&&normQ(v.n).indexOf(rn)<0)return false;
+      return true;
+    }).sort(function(a,b){return a.t===b.t?Number(a.m)-Number(b.m):a.t.localeCompare(b.t,'th');});
+  }
+  var nb=n.replace(/^บ้าน/,'');
+  return S.villages.filter(function(v){return normQ(v.t).indexOf(n)>=0||normQ(v.v).indexOf(nb)>=0||normQ(v.n).indexOf(n)>=0||normQ(v.t+v.v).indexOf(n)>=0;});
+}
+function isVillageQuery(q){var p=parseVillageQuery(q);return (p.explicit||(p.t&&p.moo))&&villageMatches(q).length>0;}
+function villageRow(v,showT){
+  var tel=String(v.p||'').replace(/[^0-9+]/g,'');
+  return h('div',{class:'card vrow'},
+    h('div',{class:'moo'},'หมู่',h('b',{text:v.m})),
+    h('div',{class:'vtxt'},h('b',{text:'บ้าน'+v.v}),h('span',null,v.n||'(ยังไม่มีชื่อผู้ใหญ่บ้าน)',v.p?[' · ',h('span',{style:'white-space:nowrap',text:v.p})]:null),showT?h('div',{style:'font-size:12px;color:var(--mute)',text:'ต.'+v.t}):null),
+    S.isAdmin?h('button',{class:'pen','aria-label':'แก้ไขหมู่ '+v.m+' บ้าน'+v.v,html:ICON_PEN,onclick:function(){villageForm(v);}}):null,
+    tel?h('a',{class:'call',href:'tel:'+tel,'aria-label':'โทรหา '+v.n,html:ICON_PHONE,onclick:function(){api('logEvent',S.token,'โทรหาผู้ใหญ่บ้าน','ต.'+v.t+' หมู่ '+v.m+' '+v.n).catch(function(){});}}):null);
+}
+
+function renderVillages(logIt){
+  var m=clear($('main')),q=$('q').value.trim();
+  var ts=[];S.villages.forEach(function(v){if(ts.indexOf(v.t)<0)ts.push(v.t);});
+  if(q){
+    var hits=villageMatches(q);
+    m.appendChild(h('div',{class:'meta'},h('span',null,'ตำบล/หมู่บ้าน ',h('b',{style:'color:var(--navy)',text:'พบ '+hits.length+' หมู่บ้าน'}),' จาก “'+q+'”')));
+    if(!hits.length)m.appendChild(h('div',{class:'empty',text:'ไม่พบหมู่บ้านหรือตำบลที่ตรงกัน\nลองพิมพ์แค่ชื่อตำบล เช่น เดิด',style:'white-space:pre-line'}));
+    hits.forEach(function(v){m.appendChild(villageRow(v,true));});
+    clearTimeout(renderVillages._t);
+    renderVillages._t=setTimeout(function(){if($('q').value.trim()===q&&q.length>=2)api('logEvent',S.token,'ค้นหมู่บ้าน',q).catch(function(){});},logIt?0:1500);
+    return;
+  }
+  m.appendChild(h('div',{class:'sec',style:'margin-top:0',text:'หรือเลือกตำบล'}));
+  m.appendChild(h('div',{class:'chips'},ts.map(function(t){return h('button',{class:'chip'+(S.selT===t?' on':''),text:t,'aria-pressed':S.selT===t?'true':'false',onclick:function(){S.selT=t;renderVillages();api('logEvent',S.token,'ค้นตำบล',t).catch(function(){});}});})));
+  if(S.selT){
+    var list=S.villages.filter(function(v){return v.t===S.selT;}).sort(function(a,b){return Number(a.m)-Number(b.m);});
+    m.appendChild(h('div',{class:'meta',style:'margin-top:16px'},h('b',{style:'font-size:20px;color:var(--ink)',text:'ต.'+S.selT}),h('span',null,'ทั้งหมด ',h('b',{style:'color:var(--navy)',text:list.length+' หมู่บ้าน'}))));
+    list.forEach(function(v){m.appendChild(villageRow(v));});
+    if(S.isAdmin)m.appendChild(h('button',{class:'addbtn',text:'+ เพิ่มหมู่บ้านใน ต.'+S.selT+' (แอดมิน)',onclick:function(){villageForm(null,S.selT);}}));
+  } else if(S.isAdmin){
+    m.appendChild(h('button',{class:'addbtn',style:'margin-top:14px',text:'+ เพิ่มตำบล / หมู่บ้านใหม่ (แอดมิน)',onclick:function(){villageForm(null,'');}}));
+  }
+}
+
+function runSearch(){
+  var q=$('q').value.trim();
+  if(S.topic==='vil'){if(!q){renderVillages();return;}renderVillages(true);return;}
+  if(S.topic==='youth'){youthSearch(q);return;}
+  if(q.length<2){toast('พิมพ์อย่างน้อย 2 ตัวอักษร');return;}
+  addRecent(q);S.lastQ=q;
+  var m=clear($('main'));
+  var box=h('div');m.appendChild(box);
+  caseSearch(q,box);
+}
+function caseSearch(q,box){
+  box.appendChild(h('div',{class:'spin'}));
+  api('search',S.token,q).then(function(r){
+    if($('q').value.trim()!==q||S.topic!=='cases')return;
+    S.results=r;renderCaseResults(q,box);
+  }).catch(function(e){clear(box);box.appendChild(h('div',{class:'empty',text:errMsg(e)}));onApiErr(e);});
+}
+function renderCaseResults(q,box){
+  var r=S.results;clear(box);
+  box.appendChild(h('div',{class:'meta'},h('span',null,'ผลคดี ',h('b',{style:'color:var(--navy)',text:'พบ '+r.total.toLocaleString('en-US')+' รายการ'}),r.total>r.items.length?' (แสดง '+r.items.length+' รายการล่าสุด)':''),h('span',{style:'font-size:13px;color:var(--mute)',text:'ใหม่ → เก่า'})));
+  if(!r.items.length){box.appendChild(h('div',{class:'empty',text:'ไม่พบผลคดีจากคำว่า “'+q+'”\nลองพิมพ์แค่ชื่อ หรือแค่นามสกุล',style:'white-space:pre-line'}));return;}
+  r.items.forEach(function(c){box.appendChild(caseCard(c,function(){renderCaseResults(q,box);}));});
+}
+
+function caseCard(c,refresh){
+  var card=h('div',{class:'card case',role:'button',tabindex:'0',style:'cursor:pointer',onclick:function(){openCase(c,refresh);},onkeydown:function(e){if(e.key==='Enter'&&e.target===card)openCase(c,refresh);}},
+    h('div',{class:'nm'},h('b',{text:c.suspect||'(ไม่ระบุชื่อ)'}),c.status?h('span',{class:'pill '+pillClass(c.status),text:c.status}):null),
+    c.charge?h('div',{class:'charge',text:c.charge.length>140?c.charge.slice(0,140)+'…':c.charge}):null,
+    h('div',{class:'g3'},
+      h('div',null,h('span',{text:'คดีดำ'}),h('b',{text:c.black||'-'})),
+      h('div',null,h('span',{text:'คดีแดง'}),h('b',{text:c.red||'-'})),
+      h('div',null,h('span',{text:c.kind&&/CRIMES/.test(c.kind)?'รับแจ้ง':'พิพากษา'}),h('b',{text:c.date||'-'}))),
+    c.summary?h('div',{class:'sum'},h('b',{text:'สรุปผล: '}),c.summary):null,
+    h('div',{class:'foot'},h('span',{text:[c.victim?('ผู้เสียหาย/โจทก์: '+c.victim):'',c.no?('คดีที่ '+c.no):''].filter(Boolean).join(' · ')}),h('span',{class:'src',text:c.source})),
+    S.isAdmin&&c.key?h('div',{style:'display:flex;justify-content:flex-end'},h('button',{class:'edit',html:ICON_PEN+'แก้ไข (แอดมิน)',onclick:function(e){e.stopPropagation();caseForm(c,refresh);}})):null);
+  return card;
+}
+
+/* หน้าต่างเลื่อนขึ้นจากด้านล่าง */
+/* แตะพื้นที่ว่างนอกหน้าต่างจะไม่ปิดแล้ว ต้องกด × / ยกเลิก / ปิด เท่านั้น
+   ถ้าพิมพ์แก้ไขค้างไว้แล้วกดปิด จะถามก่อนว่าจะทิ้งที่แก้ไขไหม */
+var sheetDirty=false;
+function openSheet(label,build){
+  var root=clear($('sheetRoot'));
+  sheetDirty=false;
+  var bg=h('div',{class:'sheetbg'});
+  function close(force){
+    if(force!==true&&sheetDirty&&!confirm('ยังไม่ได้กดบันทึก\nต้องการออกโดยไม่บันทึกใช่ไหม?'))return;
+    sheetDirty=false;clear(root);document.removeEventListener('keydown',esc);}
+  function esc(e){if(e.key==='Escape')close();}
+  document.addEventListener('keydown',esc);
+  var sh=h('div',{class:'sheet',role:'dialog','aria-modal':'true','aria-label':label});
+  sh.addEventListener('input',function(e){if(e.target&&e.target.closest&&e.target.closest('.form'))sheetDirty=true;});
+  sh.addEventListener('change',function(e){if(e.target&&e.target.closest&&e.target.closest('.form'))sheetDirty=true;});
+  bg.appendChild(sh);root.appendChild(bg);
+  build(sh,close);
+  return close;
+}
+function sheetHead(title,close,extra){
+  return h('div',{style:'display:flex;justify-content:space-between;align-items:flex-start;gap:10px'},
+    h('div',{style:'min-width:0'},h('h2',{text:title}),extra||null),
+    h('button',{class:'btn ghost',style:'height:44px;width:44px;padding:0;font-size:22px;flex:none','aria-label':'ปิด',text:'×',onclick:close}));
+}
+function field(label,id,val,o){
+  o=o||{};var el;
+  if(o.area)el=h('textarea',{id:id,maxlength:o.max||5000,rows:o.rows||3});
+  else if(o.options){el=h('select',{id:id});var opts=o.options.slice();if(val&&opts.indexOf(val)<0)opts.unshift(val);opts.forEach(function(x){el.appendChild(h('option',{value:x,text:x}));});}
+  else el=h('input',{id:id,type:o.type||'text',maxlength:o.max||300,inputmode:o.inputmode||null,placeholder:o.ph||null,list:o.list||null});
+  el.value=val==null?'':val;
+  return h('div',{class:'f'},h('label',{for:id,text:label}),el);
+}
+function saveErr(err,e){
+  var m=(e&&e.message)||String(e||'');
+  if(/authoriz|สิทธิ์|permission|DriveApp/i.test(m)&&!/NOT_APPROVED|NOT_ADMIN/.test(m))m='ระบบยังไม่ได้รับอนุญาตให้เก็บรูป: ผู้กองท็อปต้องเปิด Apps Script แล้วกด Run ฟังก์ชัน setup หนึ่งครั้ง';
+  else m=errMsg(e);
+  err.textContent='บันทึกไม่สำเร็จ: '+m;err.scrollIntoView({block:'center',behavior:'smooth'});toast('บันทึกไม่สำเร็จ');
+  if(/NOT_APPROVED/.test(m))onApiErr(e);
+}
+function val(id){var e=$(id);return e?e.value.trim():'';}
+
+function openCase(c,refresh){
+  api('logEvent',S.token,'เปิดคำพิพากษา',(c.suspect||'')+' '+(c.black||'')+' '+(c.red||'')).catch(function(){});
+  var rows=[['ประเภท',c.kind],['ไฟล์ที่มา',c.source],['ผู้ต้องหา/จำเลย',c.suspect],['ผู้เสียหาย/โจทก์',c.victim],['ข้อหา',c.charge],['คดีที่',c.no],['เลขรับที่',c.recv],['เลขฟ้องที่',c.sue],
+    ['คดีดำ',c.black],['คดีแดง',c.red],[/CRIMES/.test(c.kind)?'วันรับแจ้ง':'วันพิพากษา',c.date],[/สารบบ/.test(c.kind)?'วันรับฟ้อง':'วันเกิดเหตุ',c.date2],['พงส.',c.officer],['ผู้เกี่ยวข้อง',c.others],['สรุปผล',c.summary]];
+  var text=rows.filter(function(r){return r[1];}).map(function(r){return r[0]+': '+r[1];}).join('\n')+(c.verdict?'\nคำพิพากษา: '+c.verdict:'');
+  openSheet('รายละเอียดคดี',function(sh,close){
+    sh.appendChild(sheetHead(c.suspect||'(ไม่ระบุชื่อ)',close,c.status?h('span',{class:'pill '+pillClass(c.status),text:c.status}):null));
+    sh.appendChild(h('div',{class:'kv'},rows.filter(function(r){return r[1];}).map(function(r){return [h('span',{text:r[0]}),h('div',{text:r[1]})];})));
+    if(c.claim)sh.appendChild(h('div',null,h('div',{class:'sec',text:'สารบบความ'}),h('div',{class:'verdict',text:c.claim})));
+    if(c.verdict)sh.appendChild(h('div',null,h('div',{class:'sec',text:'คำพิพากษา'}),h('div',{class:'verdict',text:c.verdict})));
+    sh.appendChild(h('div',{class:'row',style:'margin-top:16px'},
+      h('button',{class:'btn',style:'flex:1',text:'คัดลอกข้อมูลคดี',onclick:function(){copyText(text);}}),
+      S.isAdmin&&c.key?h('button',{class:'btn ghost',html:'แก้ไข',style:'color:#8A6A0F;border-color:#C9B26A',onclick:function(){caseForm(c,refresh);}}):null,
+      h('button',{class:'btn ghost',text:'ปิด',onclick:close})));
+  });
+}
+function copyText(t){
+  function fallback(){var ta=h('textarea',{style:'position:fixed;top:-1000px'});ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('คัดลอกแล้ว');}catch(e){toast('คัดลอกไม่ได้');}ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('คัดลอกแล้ว');},fallback);else fallback();
+}
+
+/* ---------- แก้ไขผลคดี (แอดมิน) ---------- */
+var CASE_FIELDS=[['suspect','ผู้ต้องหา / จำเลย',{area:1,rows:2}],['victim','ผู้เสียหาย / โจทก์',{area:1,rows:2}],['charge','ข้อหา',{area:1,rows:3}],
+  ['black','คดีดำ'],['red','คดีแดง'],['date','วันพิพากษา / รับแจ้ง'],['date2','วันเกิดเหตุ / รับฟ้อง'],['no','คดีที่'],['recv','เลขรับที่'],['sue','เลขฟ้องที่'],['year','ปีคดี',{inputmode:'numeric',max:4}],
+  ['status','ผลโดยย่อ (ป้ายสี)',{options:['จำคุก','รอลงอาญา','ปรับ','ยกฟ้อง','หลายจำเลย','อื่นๆ','']}],['summary','สรุปผล',{area:1,rows:2}],['officer','พงส.'],['others','ผู้เกี่ยวข้อง',{area:1,rows:2}],['verdict','คำพิพากษา',{area:1,rows:6,max:45000}]];
+function caseForm(c,refresh){
+  openSheet('แก้ไขผลคดี',function(sh,close){
+    sh.appendChild(sheetHead('แก้ไขผลคดี',close,h('div',{style:'font-size:13px;color:var(--mute)',text:'เฉพาะแอดมิน · ทุกการแก้ไขบันทึกค่าเดิม → ค่าใหม่ไว้'})));
+    var form=h('div',{class:'form'});sh.appendChild(form);
+    var pair=null;
+    CASE_FIELDS.forEach(function(f,i){
+      var el=field(f[1],'ce_'+f[0],c[f[0]],f[2]);
+      if(['black','date','no','recv'].indexOf(f[0])>=0){pair=h('div',{class:'g2'},el);form.appendChild(pair);}
+      else if(pair&&['red','date2','sue','year'].indexOf(f[0])>=0){pair.appendChild(el);pair=null;}
+      else form.appendChild(el);
+    });
+    var err=h('div',{class:'err'});form.appendChild(err);
+    var save=h('button',{class:'btn',style:'flex:1',text:'บันทึกการแก้ไข',onclick:function(){
+      var d={};CASE_FIELDS.forEach(function(f){d[f[0]]=val('ce_'+f[0]);});
+      save.disabled=true;save.textContent='กำลังบันทึก…';err.textContent='';
+      api('updateCase',S.token,c.key,d).then(function(r){
+        Object.keys(r.item).forEach(function(k){c[k]=r.item[k];});
+        toast(r.changed?'บันทึกแล้ว ('+r.changed+' ช่อง)':'ไม่มีอะไรเปลี่ยน');if(refresh)refresh();openCase(c,refresh);
+      }).catch(function(e){saveErr(err,e);save.disabled=false;save.textContent='บันทึกการแก้ไข';});
+    }});
+    form.appendChild(h('div',{class:'row'},save,h('button',{class:'btn ghost',text:'ยกเลิก',onclick:close})));
+    form.appendChild(h('button',{class:'btn del',text:'ลบคดีนี้ออกจากระบบ',onclick:function(){
+      if(!confirm('ลบคดีของ '+(c.suspect||'')+' '+(c.black||'')+' ออกจากระบบ?\nลบแล้วกู้คืนในแอปไม่ได้ (ค่าเดิมเก็บไว้ในประวัติแก้ไข)'))return;
+      api('deleteCase',S.token,c.key).then(function(){
+        toast('ลบแล้ว');close(true);if(S.results){S.results.items=S.results.items.filter(function(x){return x!==c;});S.results.total--;}if(refresh)refresh();
+      }).catch(function(e){err.textContent=errMsg(e);onApiErr(e);});
+    }}));
+  });
+}
+
+/* ---------- แก้ไขหมู่บ้าน (แอดมิน) ---------- */
+function villageForm(v,presetT){
+  var isNew=!v;
+  openSheet(isNew?'เพิ่มหมู่บ้าน':'แก้ไขหมู่บ้าน',function(sh,close){
+    sh.appendChild(sheetHead(isNew?'เพิ่มหมู่บ้าน':'แก้ไข ต.'+v.t+' หมู่ '+v.m,close,h('div',{style:'font-size:13px;color:var(--mute)',text:'เฉพาะแอดมิน · บันทึกค่าเดิมไว้ในประวัติแก้ไข'})));
+    var ts=[];S.villages.forEach(function(x){if(ts.indexOf(x.t)<0)ts.push(x.t);});
+    var dl=h('datalist',{id:'tlist'},ts.map(function(t){return h('option',{value:t});}));
+    var form=h('div',{class:'form'},dl,
+      h('div',{class:'g2'},field('ตำบล','ve_t',isNew?presetT:v.t,{list:'tlist',max:60}),field('หมู่ที่','ve_m',isNew?'':v.m,{inputmode:'numeric',max:3})),
+      field('ชื่อหมู่บ้าน (ไม่ต้องพิมพ์คำว่า บ้าน)','ve_v',isNew?'':v.v,{max:80}),
+      field('ชื่อผู้ใหญ่บ้าน','ve_n',isNew?'':v.n,{max:100}),
+      field('เบอร์โทร','ve_p',isNew?'':v.p,{type:'tel',max:40}));
+    sh.appendChild(form);
+    var err=h('div',{class:'err'});form.appendChild(err);
+    var save=h('button',{class:'btn',style:'flex:1',text:isNew?'เพิ่มหมู่บ้าน':'บันทึกการแก้ไข',onclick:function(){
+      var d={t:val('ve_t'),m:val('ve_m'),v:val('ve_v'),n:val('ve_n'),p:val('ve_p')};
+      save.disabled=true;err.textContent='';
+      api('saveVillage',S.token,isNew?null:v,d).then(function(list){S.villages=list;toast('บันทึกแล้ว');close(true);if(!$('q').value.trim())S.selT=d.t.replace(/^(ตำบล|ต\.)\s*/,'');renderVillages();})
+      .catch(function(e){saveErr(err,e);save.disabled=false;});
+    }});
+    form.appendChild(h('div',{class:'row'},save,h('button',{class:'btn ghost',text:'ยกเลิก',onclick:close})));
+    if(!isNew)form.appendChild(h('button',{class:'btn del',text:'ลบหมู่บ้านนี้',onclick:function(){
+      if(!confirm('ลบ ต.'+v.t+' หมู่ '+v.m+' บ้าน'+v.v+' ?'))return;
+      api('deleteVillage',S.token,v).then(function(list){S.villages=list;toast('ลบแล้ว');close(true);renderVillages();}).catch(function(e){err.textContent=errMsg(e);onApiErr(e);});
+    }}));
+  });
+}
+
+/* ---------- ข้อมูลวัยใส ---------- */
+var Y_STATUS=['เฝ้าระวัง','เคลียร์จบแล้ว','ถูกจำคุก','ย้ายออกนอกพื้นที่','อื่นๆ'];
+function ysClass(s){var i=Y_STATUS.indexOf(s);return 'pill ys-'+(i<0?4:i);}
+function fmtCid(c){c=String(c||'').replace(/[^0-9]/g,'');return c.length===13?c[0]+'-'+c.slice(1,5)+'-'+c.slice(5,10)+'-'+c.slice(10,12)+'-'+c[12]:c;}
+function cidValid(c){if(!/^[0-9]{13}$/.test(c))return false;var s=0;for(var i=0;i<12;i++)s+=Number(c[i])*(13-i);return (11-s%11)%10===Number(c[12]);}
+function youthSearch(q){
+  var m=clear($('main'));
+  m.appendChild(h('div',{class:'meta',style:'margin-top:0'},h('span',{id:'ymeta',text:'กำลังโหลด…'}),h('button',{class:'btn y',style:'height:40px;font-size:15px',text:'+ เพิ่มคนใหม่',onclick:function(){youthForm(null);}})));
+  var box=h('div');m.appendChild(box);box.appendChild(h('div',{class:'spin'}));
+  api('searchYouth',S.token,q).then(function(r){
+    if(S.topic!=='youth'||$('q').value.trim()!==q)return;
+    clear(box);
+    $('ymeta').textContent='';
+    $('ymeta').appendChild(document.createTextNode(q?'ข้อมูลวัยใส ':'ทั้งหมด '));
+    $('ymeta').appendChild(h('b',{style:'color:var(--plum)',text:(q?'พบ ':'')+r.total+' คน'}));
+    if(!q&&r.total)$('ymeta').appendChild(document.createTextNode(' · อัปเดตล่าสุดก่อน'));
+    if(!r.items.length)box.appendChild(h('div',{class:'empty',style:'white-space:pre-line',text:q?'ไม่พบ “'+q+'” ในข้อมูลวัยใส\nกด “+ เพิ่มคนใหม่” เพื่อบันทึกได้เลย':'ยังไม่มีข้อมูล\nกด “+ เพิ่มคนใหม่” เพื่อเริ่มบันทึก'}));
+    r.items.forEach(function(y){box.appendChild(youthCard(y));});
+    if(r.total>r.items.length)box.appendChild(h('div',{class:'note',text:'แสดง '+r.items.length+' คนล่าสุด พิมพ์ชื่อเพื่อค้นเพิ่ม'}));
+    box.appendChild(h('div',{class:'note',style:'margin-top:8px',text:'ทุกคนที่ได้รับอนุมัติ ดู เพิ่ม และแก้ไขได้ · ทุกการเปิดดูถูกบันทึก · ลบได้เฉพาะแอดมิน'}));
+  }).catch(function(e){clear(box);box.appendChild(h('div',{class:'empty',text:errMsg(e)}));onApiErr(e);});
+}
+function youthCard(y){
+  var card=h('div',{class:'card ycard',role:'button',tabindex:'0',onclick:function(){openYouth(y.id);},onkeydown:function(e){if(e.key==='Enter'&&e.target===card)openYouth(y.id);}},
+    h('div',{class:'nm'},h('b',null,y.name,y.nick?h('span',{style:'font-weight:600;color:var(--plum)',text:' “'+y.nick+'”'}):null),h('span',{class:ysClass(y.status),text:y.status||'เฝ้าระวัง'})),
+    h('span',{style:'font-size:13px;color:var(--ink2)',text:[y.cid?'เลขบัตร '+fmtCid(y.cid):'',y.addr].filter(Boolean).join(' · ')}),
+    y.last?h('div',{class:'ynote'},h('b',{text:'บันทึกล่าสุด: '}),y.last.length>120?y.last.slice(0,120)+'…':y.last):null,
+    h('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px'},
+      h('span',{style:'font-size:12px;color:var(--mute)',text:'อัปเดต '+(y.ut||y.at||'').slice(0,16)+(y.ub?' · '+y.ub:'')}),
+      h('button',{class:'edit y',html:ICON_PEN+'แก้ไข / บันทึกเพิ่ม',onclick:function(e){e.stopPropagation();openYouth(y.id,true);}})));
+  return card;
+}
+function photoBox(y,which,label){
+  var ph=h('div',{class:'ph'},h('span',{text:label}),h('span',{text:'กำลังโหลด…',style:'font-size:12px'}));
+  if(!(which==='id'?y.hasId:y.hasFace)){clear(ph).appendChild(h('span',{text:label+'\n(ยังไม่มีรูป)',style:'white-space:pre-line'}));return ph;}
+  api('getYouthPhoto',S.token,y.id,which).then(function(src){
+    clear(ph);if(!src){ph.appendChild(h('span',{text:label+' (ไม่มีรูป)'}));return;}
+    var img=h('img',{src:src,alt:label+' ของ '+y.name});ph.appendChild(img);ph.classList.add('btnlike');
+    ph.onclick=function(){var w=window.open('');if(w){w.document.title=label;w.document.body.style.margin='0';var i=w.document.createElement('img');i.src=src;i.style.maxWidth='100%';w.document.body.appendChild(i);}};
+  }).catch(function(){clear(ph).appendChild(h('span',{text:'โหลดรูปไม่ได้'}));});
+  return ph;
+}
+function openYouth(id,focusNote){
+  openSheet('ข้อมูลวัยใส',function(sh,close){
+    sh.appendChild(h('div',{class:'spin'}));
+    api('getYouth',S.token,id).then(function(r){
+      var y=r.item;clear(sh);
+      sh.appendChild(sheetHead(y.name,close,h('div',{style:'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px'},y.nick?h('span',{style:'color:var(--plum);font-weight:700',text:'ฉายา “'+y.nick+'”'}):null,h('span',{class:ysClass(y.status),text:y.status||'เฝ้าระวัง'}))));
+      sh.appendChild(h('div',{class:'photos',style:'margin-top:12px'},photoBox(y,'face','รูปหน้า'),photoBox(y,'id','รูปบัตรประชาชน')));
+      var rows=[['เลขบัตร',fmtCid(y.cid)],['ที่อยู่ปัจจุบัน',y.addr],['ชื่อพ่อ',y.father],['ชื่อแม่',y.mother],['เบอร์โทร',y.phone],['เพิ่มโดย',(y.by||'')+(y.at?' · '+y.at.slice(0,16):'')]];
+      var kv=h('div',{class:'kv'});
+      rows.forEach(function(x){if(!x[1])return;kv.appendChild(h('span',{text:x[0]}));
+        if(x[0]==='เบอร์โทร'){var tel=x[1].replace(/[^0-9+]/g,'');kv.appendChild(h('div',null,tel?h('a',{href:'tel:'+tel,text:x[1]}):x[1]));}
+        else kv.appendChild(h('div',{text:x[1]}));});
+      sh.appendChild(kv);
+      sh.appendChild(h('div',{class:'row'},
+        h('button',{class:'btn ghost',style:'flex:1;color:var(--plum);border-color:var(--plum)',html:'แก้ไขข้อมูล / รูป',onclick:function(){youthForm(y);}}),
+        S.isAdmin?h('button',{class:'btn del',text:'ลบ (แอดมิน)',onclick:function(){
+          if(!confirm('ลบข้อมูลของ '+y.name+' ทั้งหมด รวมรูปและบันทึกพฤติกรรม?\nลบแล้วกู้คืนในแอปไม่ได้'))return;
+          api('deleteYouth',S.token,y.id).then(function(){toast('ลบแล้ว');close(true);youthSearch($('q').value.trim());}).catch(onApiErr);}}):null));
+      sh.appendChild(h('div',{class:'sec',text:'บันทึกพฤติกรรม / เหตุการณ์ใหม่'}));
+      var ta=h('textarea',{id:'ynote',rows:3,maxlength:5000,placeholder:'เช่น พบมั่วสุมที่… เวลา… กับใคร…','aria-label':'บันทึกพฤติกรรมใหม่',style:'width:100%;border:1px solid #C7D0DB;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:16px'});
+      var add=h('button',{class:'btn y',style:'width:100%;margin-top:8px',text:'บันทึกเพิ่ม',onclick:function(){
+        var t=ta.value.trim();if(!t){ta.focus();return;}
+        add.disabled=true;add.textContent='กำลังบันทึก…';
+        api('addYouthNote',S.token,y.id,t).then(function(){sheetDirty=false;toast('บันทึกแล้ว');openYouth(y.id);youthRefresh();}).catch(function(e){add.disabled=false;add.textContent='บันทึกเพิ่ม';toast('บันทึกไม่สำเร็จ: '+errMsg(e));onApiErr(e);});
+      }});
+      ta.addEventListener('input',function(){sheetDirty=!!ta.value.trim();});
+      sh.appendChild(ta);sh.appendChild(add);
+      sh.appendChild(h('div',{class:'sec',text:'ประวัติ (ใหม่ → เก่า) · '+r.notes.length+' รายการ'}));
+      var tl=h('div',{class:'tl'});
+      r.notes.forEach(function(n){tl.appendChild(h('div',{class:'it'+(n.type==='บันทึกพฤติกรรม'?'':' ed')},h('small',{text:n.t.slice(0,16)+' · '+n.who+' · '+n.type}),h('p',{text:n.text})));});
+      if(!r.notes.length)tl.appendChild(h('div',{class:'note',style:'text-align:left',text:'ยังไม่มีบันทึก'}));
+      sh.appendChild(tl);
+      if(focusNote)setTimeout(function(){ta.focus();ta.scrollIntoView({block:'center'});},50);
+    }).catch(function(e){clear(sh);sh.appendChild(sheetHead('ข้อมูลวัยใส',close));sh.appendChild(h('div',{class:'empty',text:errMsg(e)}));onApiErr(e);});
+  });
+}
+function youthRefresh(){if(S.topic==='youth')youthSearch($('q').value.trim());}
+function resizeImage(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){var M=1280,w=img.naturalWidth,hh=img.naturalHeight,k=Math.min(1,M/Math.max(w,hh));
+      var cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(hh*k);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);res(cv.toDataURL('image/jpeg',0.82));};
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('เปิดรูปนี้ไม่ได้ ลองถ่ายใหม่'));};
+    img.src=url;
+  });
+}
+function photoPicker(label,has,y,which,st){
+  var box=h('div',{class:'ph btnlike',role:'button',tabindex:'0','aria-label':label});
+  var inp=h('input',{type:'file',accept:'image/*',style:'display:none'});
+  function empty(){clear(box);box.innerHTML='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#56657A" stroke-width="1.8" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>';box.appendChild(h('span',{text:label}));box.appendChild(h('span',{style:'font-size:12px',text:'แตะเพื่อถ่ายรูป / เลือกรูป'}));}
+  empty();
+  if(has&&y){clear(box);box.appendChild(h('span',{text:'กำลังโหลดรูปเดิม…'}));
+    api('getYouthPhoto',S.token,y.id,which).then(function(src){if(st[which+'Data']||st[which+'Remove'])return;clear(box);if(src){box.appendChild(h('img',{src:src,alt:label}));box.appendChild(h('span',{style:'position:absolute;bottom:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px',text:'แตะเพื่อเปลี่ยน'}));}else empty();}).catch(empty);}
+  inp.onchange=function(){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+    clear(box).appendChild(h('span',{text:'กำลังย่อรูป…'}));
+    resizeImage(f).then(function(d){st[which+'Data']=d;st[which+'Remove']=false;clear(box);box.appendChild(h('img',{src:d,alt:label}));box.appendChild(h('span',{style:'position:absolute;bottom:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:2px 8px;font-size:12px',text:'รูปใหม่ · แตะเพื่อเปลี่ยน'}));})
+    .catch(function(e){toast(errMsg(e));empty();});};
+  box.onclick=function(){inp.click();};box.onkeydown=function(e){if(e.key==='Enter')inp.click();};
+  var wrap=h('div',{style:'display:flex;flex-direction:column;gap:4px'},box,inp);
+  if(has)wrap.appendChild(h('button',{type:'button',class:'btn ghost',style:'height:34px;font-size:13px;color:var(--red);border-color:#E7B9B2',text:'ลบรูปนี้',onclick:function(){st[which+'Remove']=true;st[which+'Data']=null;empty();}}));
+  return wrap;
+}
+function youthForm(y){
+  var isNew=!y;y=y||{};
+  var st={};
+  openSheet(isNew?'เพิ่มข้อมูลวัยใส':'แก้ไขข้อมูลวัยใส',function(sh,close){
+    sh.appendChild(sheetHead(isNew?'เพิ่มคนใหม่ · ข้อมูลวัยใส':'แก้ไข · '+y.name,close));
+    sh.appendChild(h('div',{class:'secret',style:'margin-top:10px',text:'ข้อมูลลับเฉพาะเจ้าหน้าที่ · ระบบบันทึกชื่อผู้เพิ่มและผู้แก้ไขทุกครั้ง'}));
+    var form=h('div',{class:'form'});sh.appendChild(form);
+    form.appendChild(h('div',{class:'sec',style:'margin:0',text:'รูปถ่าย'}));
+    form.appendChild(h('div',{class:'photos'},photoPicker('รูปหน้า',!isNew&&y.hasFace,y,'face',st),photoPicker('รูปบัตรประชาชน',!isNew&&y.hasId,y,'id',st)));
+    form.appendChild(h('div',{class:'hint',text:'ถ่ายรูปบัตรไว้ แล้วพิมพ์เลขบัตรและชื่อด้านล่าง'}));
+    form.appendChild(field('ชื่อ-นามสกุล *','ye_name',y.name,{max:150,ph:'เช่น นายสมชาย ใจกล้า'}));
+    form.appendChild(field('ฉายา / ชื่อเล่น','ye_nick',y.nick,{max:150,ph:'เช่น ไอ้หนุ่ม'}));
+    var cidF=field('เลขบัตรประชาชน 13 หลัก','ye_cid',y.cid?fmtCid(y.cid):'',{inputmode:'numeric',max:17,ph:'x-xxxx-xxxxx-xx-x'});
+    var cidMsg=h('span',{class:'hint'});cidF.appendChild(cidMsg);form.appendChild(cidF);
+    var ci=cidF.querySelector('input');ci.addEventListener('input',function(){var c=ci.value.replace(/[^0-9]/g,'');cidMsg.style.color='';cidMsg.textContent=c.length?(c.length<13?'พิมพ์แล้ว '+c.length+'/13 หลัก':(cidValid(c)?'✓ เลขบัตรถูกต้อง':'เลขบัตรอาจพิมพ์ผิด ตรวจอีกครั้ง')):'';if(c.length===13&&!cidValid(c))cidMsg.style.color='var(--red)';});
+    form.appendChild(field('ที่อยู่ปัจจุบัน','ye_addr',y.addr,{area:1,rows:2,max:500}));
+    form.appendChild(h('div',{class:'g2'},field('ชื่อพ่อ','ye_father',y.father,{max:150}),field('ชื่อแม่','ye_mother',y.mother,{max:150})));
+    form.appendChild(h('div',{class:'g2'},field('เบอร์โทรติดต่อ','ye_phone',y.phone,{type:'tel',max:40}),field('สถานะ','ye_status',y.status||'เฝ้าระวัง',{options:Y_STATUS})));
+    form.appendChild(field(isNew?'เหตุผล / พฤติกรรมที่พบ':'บันทึกพฤติกรรมเพิ่ม (ถ้ามี)','ye_note','',{area:1,rows:3,ph:'เช่น พบมั่วสุม… / ผู้เสียหายถอนแจ้งความเมื่อ…'}));
+    var err=h('div',{class:'err'});form.appendChild(err);
+    var save=h('button',{class:'btn y',style:'flex:1',text:isNew?'บันทึกคนใหม่':'บันทึกการแก้ไข',onclick:function(){
+      var d={id:y.id||'',name:val('ye_name'),nick:val('ye_nick'),cid:val('ye_cid').replace(/[^0-9]/g,''),addr:val('ye_addr'),father:val('ye_father'),mother:val('ye_mother'),phone:val('ye_phone'),status:val('ye_status'),note:val('ye_note'),
+        idPhoto:st.idData||'',facePhoto:st.faceData||'',idPhotoRemove:!!st.idRemove,facePhotoRemove:!!st.faceRemove};
+      if(!d.name){err.textContent='กรุณาใส่ชื่อ-นามสกุล';$('ye_name').focus();return;}
+      if(d.cid&&d.cid.length!==13){err.textContent='เลขบัตรประชาชนต้องมี 13 หลัก';return;}
+      save.disabled=true;save.textContent=(st.idData||st.faceData)?'กำลังอัปโหลดรูป…':'กำลังบันทึก…';err.textContent='';
+      api('saveYouth',S.token,d).then(function(r){toast('บันทึกแล้ว');youthRefresh();openYouth(r.id);})
+      .catch(function(e){
+        var m=(e&&e.message)||'',dm=m.match(/DUP:([^:]+):(.*)$/);
+        save.disabled=false;save.textContent=isNew?'บันทึกคนใหม่':'บันทึกการแก้ไข';
+        if(dm){err.textContent='';err.appendChild(document.createTextNode('เลขบัตรนี้มีในระบบแล้ว ('+dm[2]+') '));err.appendChild(h('button',{class:'btn ghost',style:'height:36px;margin-top:6px',text:'เปิดดูคนนี้',onclick:function(){openYouth(dm[1]);}}));return;}
+        saveErr(err,e);
+      });
+    }});
+    form.appendChild(h('div',{class:'row'},save,h('button',{class:'btn ghost',text:'ยกเลิก',onclick:close})));
+  });
+}
+
+/* ---------- ผู้ดูแล ---------- */
+var atabBtns=[].slice.call(document.querySelectorAll('.atab'));
+atabBtns.forEach(function(b){b.onclick=function(){S.atab=b.getAttribute('data-at');atabBtns.forEach(function(x){x.classList.toggle('on',x===b);});renderAdmin();};});
+$('adminBack').onclick=function(){boot();};
+function openAdmin(){show('admin');loadAdmin();}
+function loadAdmin(){
+  var m=clear($('amain'));m.appendChild(h('div',{class:'spin'}));
+  return api('adminData',S.token).then(function(d){S.admin=d;renderAdmin();}).catch(function(e){clear(m).appendChild(h('div',{class:'empty',text:errMsg(e)}));onApiErr(e);});
+}
+function statusPill(s){return h('span',{class:'pill '+(s==='อนุมัติ'?'p-free':s==='รออนุมัติ'?'p-sus':'p-jail'),text:s});}
+function renderAdmin(){
+  var d=S.admin;if(!d)return;
+  var pend=d.users.filter(function(u){return u.status==='รออนุมัติ';});
+  atabBtns[0].textContent='รออนุมัติ ('+pend.length+')';
+  atabBtns[1].textContent='ผู้ใช้ ('+d.users.filter(function(u){return u.status==='อนุมัติ';}).length+')';
+  var m=clear($('amain'));
+  if(S.atab==='pending'){
+    if(!pend.length)m.appendChild(h('div',{class:'empty',text:'ไม่มีคำขอที่รออนุมัติ'}));
+    pend.forEach(function(u){
+      var returning=d.users.some(function(x){return x.token!==u.token&&x.status==='อนุมัติ'&&u.phone&&x.phone===u.phone;});
+      m.appendChild(h('div',{class:'card ucard'},
+        h('div',{style:'display:flex;justify-content:space-between;gap:8px'},h('b',{style:'font-size:16px',text:u.name}),h('span',{style:'font-size:12px;color:var(--mute)',text:u.requested})),
+        h('span',{style:'font-size:13px;color:var(--ink2)',text:[u.position,u.phone,u.device].filter(Boolean).join(' · ')}),
+        returning?h('span',{style:'font-size:13px;color:var(--green);font-weight:600',text:'เคยได้รับอนุมัติแล้ว (ขอจากเครื่องใหม่)'}):null,
+        h('div',{class:'row'},
+          h('button',{class:'btn ok',style:'flex:1;height:44px',text:'อนุมัติ',onclick:function(){act(u,'อนุมัติ');}}),
+          h('button',{class:'btn no',style:'flex:1;height:44px',text:'ไม่อนุมัติ',onclick:function(){act(u,'ไม่อนุมัติ');}}))));
+    });
+  } else if(S.atab==='users'){
+    var others=d.users.filter(function(u){return u.status!=='รออนุมัติ';});
+    others.forEach(function(u){
+      var self=u.role==='ผู้ดูแล';
+      m.appendChild(h('div',{class:'card ucard'},
+        h('div',{style:'display:flex;justify-content:space-between;gap:8px;align-items:center'},h('b',{style:'font-size:16px',text:u.name+(self?' (ผู้ดูแล)':'')}),statusPill(u.status)),
+        h('span',{style:'font-size:13px;color:var(--ink2)',text:[u.position,u.phone].filter(Boolean).join(' · ')}),
+        h('span',{style:'font-size:12px;color:var(--mute)',text:'เครื่อง: '+(u.device||'-')+' · เข้าล่าสุด: '+(u.lastSeen||'-')}),
+        self?null:(u.status==='อนุมัติ'
+          ?h('button',{class:'btn no',style:'height:44px',text:'ระงับเครื่องนี้',onclick:function(){if(confirm('ระงับเครื่องของ '+u.name+' ?\nเครื่องนี้จะเข้าแอปไม่ได้ทันที'))act(u,'ระงับ');}})
+          :h('button',{class:'btn ok',style:'height:44px',text:'อนุมัติให้ใช้งานอีกครั้ง',onclick:function(){act(u,'อนุมัติ');}}))));
+    });
+    if(!others.length)m.appendChild(h('div',{class:'empty',text:'ยังไม่มีผู้ใช้'}));
+  } else if(S.atab==='logs'){
+    var box=h('div',{class:'card',style:'padding:4px 14px'});
+    box.appendChild(h('div',{style:'font-size:13px;color:var(--mute);padding:8px 2px',text:'300 รายการล่าสุด · เห็นเฉพาะผู้กองท็อป · ดูทั้งหมดได้ในชีต “ประวัติ”'}));
+    d.logs.forEach(function(l){box.appendChild(h('div',{class:'log'},h('div',{class:'t',text:l.t}),h('div',{style:'flex:1;min-width:0'},h('b',{text:l.who||'-'}),h('span',{text:l.act+(l.detail?' · “'+l.detail+'”':'')+(l.device?' · '+l.device:'')}))));});
+    if(!d.logs.length)box.appendChild(h('div',{class:'empty',text:'ยังไม่มีประวัติ'}));
+    m.appendChild(box);
+  } else if(S.atab==='edits'){
+    var eb=h('div',{class:'card',style:'padding:4px 14px'});
+    eb.appendChild(h('div',{style:'font-size:13px;color:var(--mute);padding:8px 2px',text:'300 รายการล่าสุด · ค่าเดิม → ค่าใหม่ · ดูทั้งหมดได้ในชีต “ประวัติแก้ไข”'}));
+    (d.edits||[]).forEach(function(x){eb.appendChild(h('div',{class:'log'},h('div',{class:'t',text:x.t}),h('div',{style:'flex:1;min-width:0'},
+      h('b',{text:x.part+' · '+x.item}),h('span',{style:'display:block',text:x.field+': '+(x.from||'-').slice(0,200)+' → '+(x.to||'-').slice(0,200)}),h('span',{style:'font-size:12px;color:var(--mute)',text:'โดย '+x.who}))));});
+    if(!(d.edits||[]).length)eb.appendChild(h('div',{class:'empty',text:'ยังไม่มีการแก้ไข'}));
+    m.appendChild(eb);
+  } else renderImport(m);
+}
+function act(u,st){
+  api('setStatus',S.token,u.token,st).then(function(){toast(st==='อนุมัติ'?'อนุมัติแล้ว':st==='ระงับ'?'ระงับแล้ว':'ไม่อนุมัติแล้ว');loadAdmin();}).catch(onApiErr);
+}
+
+/* ---------- นำเข้า PDF ---------- */
+var importing=false;
+function renderImport(m){
+  var input=h('input',{type:'file',accept:'application/pdf,.pdf',multiple:'multiple',style:'display:none',onchange:function(){var fs=[].slice.call(input.files||[]);input.value='';runImports(fs,list);}});
+  m.appendChild(input);
+  m.appendChild(h('button',{class:'drop',onclick:function(){if(importing){toast('กำลังนำเข้าไฟล์อยู่ รอให้เสร็จก่อน');return;}input.click();},html:'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><b style="font-size:17px">เลือกไฟล์ PDF (หลายไฟล์ได้)</b><span style="font-size:13px;color:var(--mute)">ไฟล์ใหญ่แค่ไหนก็ได้ ระบบอ่านทีละหน้า · แนะนำทำบนคอมพิวเตอร์</span>'}));
+  var list=h('div',{style:'margin-top:12px;display:flex;flex-direction:column;gap:10px'});m.appendChild(list);
+  m.appendChild(h('div',{class:'note',style:'text-align:left;margin-top:12px',text:'จำได้ 4 รูปแบบ: อ.ก.39ก ฟ้องอาญา · อ.ก.39ก ฟ้องวาจา · สารบบย่อคดีอาญา · รายงานเมาขับจาก CRIMES  ถ้าเป็นรูปแบบอื่น ระบบจะแจ้งและไม่นำเข้า'}));
+  if(S.admin.files&&S.admin.files.length){
+    m.appendChild(h('div',{class:'sec',text:'ไฟล์ที่นำเข้าแล้ว'}));
+    var fb=h('div',{class:'card',style:'padding:4px 14px'});
+    S.admin.files.forEach(function(f){fb.appendChild(h('div',{class:'log'},h('div',{class:'t',text:f.when}),h('div',{style:'flex:1;min-width:0'},h('b',{text:f.name}),h('span',{text:(f.added?('เพิ่ม '+f.added+' คดี'):'')+(f.dup&&f.dup!=='0'?(' · ซ้ำ '+f.dup):'')+(f.by?' · โดย '+f.by:'')}))));});
+    m.appendChild(fb);
+  }
+}
+var pdfReady=null;
+function loadPdfJs(){
+  if(pdfReady)return pdfReady;
+  var base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  pdfReady=new Promise(function(res,rej){
+    var s=document.createElement('script');s.src=base+'pdf.min.js';
+    s.onload=function(){
+      fetch(base+'pdf.worker.min.js').then(function(r){return r.text();}).then(function(code){
+        try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));}
+        catch(e){window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';}
+        res(window.pdfjsLib);
+      }).catch(function(){window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';res(window.pdfjsLib);});
+    };
+    s.onerror=function(){pdfReady=null;rej(new Error('โหลดตัวอ่าน PDF ไม่ได้ ตรวจสอบอินเทอร์เน็ต'));};
+    document.head.appendChild(s);
+  });
+  return pdfReady;
+}
+function sha256(buf){return crypto.subtle.digest('SHA-256',buf).then(function(d){return Array.prototype.map.call(new Uint8Array(d),function(b){return ('0'+b.toString(16)).slice(-2);}).join('');});}
+function runImports(files,list){
+  files=files.filter(function(f){return /\.pdf$/i.test(f.name)||f.type==='application/pdf';});
+  if(!files.length)return;
+  importing=true;
+  var cards=files.map(function(f){var c=fileCard(f);list.appendChild(c.el);return c;});
+  var i=0;
+  (function next(){
+    if(i>=files.length){importing=false;api('adminData',S.token).then(function(d){S.admin=d;}).catch(function(){});return;}
+    importOne(files[i],cards[i]).catch(function(e){cards[i].fail(errMsg(e));}).then(function(){i++;next();});
+  })();
+}
+function fileCard(f){
+  var title=h('b',{style:'font-size:15px;word-break:break-all',text:f.name}),tag=h('span',{class:'pill p-other',text:'รอคิว'}),
+      line=h('span',{style:'font-size:13px;color:var(--ink2)',text:(f.size/1048576).toFixed(1)+' MB'}),bar=h('i'),barW=h('div',{class:'bar'},bar),
+      sub=h('span',{style:'font-size:13px;color:var(--ink2)'}),extra=h('div');
+  var el=h('div',{class:'card',style:'padding:12px 14px;display:flex;flex-direction:column;gap:8px'},h('div',{style:'display:flex;justify-content:space-between;gap:8px'},title,tag),line,barW,sub,extra);
+  return {el:el,
+    tag:function(t,cls){tag.textContent=t;tag.className='pill '+(cls||'p-other');},
+    line:function(t){line.textContent=t;},sub:function(t){sub.textContent=t;},
+    prog:function(p){bar.style.width=Math.round(p*100)+'%';},
+    hideBar:function(){barW.classList.add('hide');},
+    warn:function(t){el.classList.add('warn');extra.appendChild(h('div',{style:'font-size:13px;color:#6B520A;line-height:1.5',text:t}));},
+    fail:function(t){this.tag('ไม่สำเร็จ','p-jail');this.sub(t);this.hideBar();}};
+}
+function importOne(f,card){
+  card.tag('กำลังอ่าน','p-sus');
+  var buf,hash,pdf,P,label;
+  return f.arrayBuffer().then(function(b){buf=b;return sha256(b);}).then(function(hx){hash=hx;return api('importCheck',S.token,hash);})
+  .then(function(chk){
+    if(chk.duplicate){card.tag('ข้าม','p-fine');card.hideBar();card.sub('ไฟล์นี้เคยนำเข้าแล้ว ('+chk.name+' เมื่อ '+chk.when+') จึงไม่เพิ่มซ้ำ');return null;}
+    return loadPdfJs().then(function(lib){return lib.getDocument({data:new Uint8Array(buf)}).promise.then(function(doc){pdf=doc;return lib;});})
+    .then(function(lib){
+      P=new CaseParser.Parser(f.name);
+      var n=pdf.numPages,p=1;
+      card.line((f.size/1048576).toFixed(1)+' MB · '+n.toLocaleString('en-US')+' หน้า');
+      return new Promise(function(res,rej){
+        (function step(){
+          if(p>n){res();return;}
+          pdf.getPage(p).then(function(pg){return pg.getTextContent().then(function(tc){
+            var ok=P.page(CaseParser.pageItems(lib,pg,tc));pg.cleanup();
+            if(p===1&&!ok){rej(new Error('ไม่รู้จักรูปแบบไฟล์นี้ (หน้าแรกไม่ใช่รายงานผลคดีที่ระบบรู้จัก)'));return;}
+            if(p===1)card.line((f.size/1048576).toFixed(1)+' MB · '+n.toLocaleString('en-US')+' หน้า · รูปแบบ: '+({s4:'อ.ก.39ก ฟ้องอาญา',vaja:'อ.ก.39ก ฟ้องวาจา',sarabob:'สารบบย่อคดีอาญา',crimes:'เมาขับ CRIMES'})[P.fmt]);
+            card.prog(p/n*0.7);
+            if(p%5===0||p===n)card.sub('อ่านแล้ว '+p.toLocaleString('en-US')+' / '+n.toLocaleString('en-US')+' หน้า');
+            p++;setTimeout(step,0);
+          });}).catch(rej);
+        })();
+      });
+    }).then(function(){
+      var res=P.finish();
+      label=(res.label||'')+' · '+f.name.replace(/\.pdf$/i,'');
+      if(!res.records.length)throw new Error('อ่านไฟล์แล้วแต่ไม่พบรายการคดี');
+      var cnt={};res.records.forEach(function(r){if(r.year)cnt[r.year]=(cnt[r.year]||0)+1;});
+      var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];
+      var fy=(f.name.match(/25[0-9]{2}/)||[])[0];
+      var fys=f.name.match(/25[0-9]{2}/g)||[];
+      if(fys.length===1&&top&&fy!==top)card.warn('ชื่อไฟล์บอกปี '+fy+' แต่ข้อมูลข้างในส่วนใหญ่เป็นปี '+top+' ระบบบันทึกปีตามข้อมูลจริงในไฟล์');
+      var recs=res.records,B=150,i=0,added=0,dup=0;
+      card.tag('กำลังบันทึก','p-sus');
+      return new Promise(function(ok,bad){
+        (function send(){
+          if(i>=recs.length){ok();return;}
+          var chunk=recs.slice(i,i+B);
+          api('importBatch',S.token,label,chunk).then(function(r){added+=r.added;dup+=r.dup;i+=B;
+            card.prog(0.7+0.3*Math.min(1,i/recs.length));card.sub('บันทึกแล้ว '+Math.min(i,recs.length).toLocaleString('en-US')+' / '+recs.length.toLocaleString('en-US')+' รายการ');send();}).catch(bad);
+        })();
+      }).then(function(){
+        return api('importFinish',S.token,{hash:hash,name:f.name,label:res.label,added:added,dup:dup}).then(function(){
+          card.tag('เสร็จ','p-free');card.prog(1);card.hideBar();
+          card.sub('เพิ่ม '+added.toLocaleString('en-US')+' คดี'+(dup?' · ข้ามรายการซ้ำ '+dup.toLocaleString('en-US'):'')+' · ค้นหาได้ทันที');
+        });
+      });
+    });
+  });
+}
+
+boot();
 })();
 </script>
 </body>
