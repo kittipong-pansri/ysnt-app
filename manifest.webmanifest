@@ -1,0 +1,14 @@
+{
+  "name": "งานสอบสวน สภ.เมืองยโสธร",
+  "short_name": "งานสอบสวน",
+  "description": "ค้นผลคดี ตำบล/หมู่บ้าน และข้อมูลวัยใส โดยผู้กองท็อป",
+  "display": "standalone",
+  "background_color": "#0F2A4A",
+  "theme_color": "#0F2A4A",
+  "lang": "th",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
