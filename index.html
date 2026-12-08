@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>.top{padding-top:calc(18px + env(safe-area-inset-top))}</style>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -157,6 +157,11 @@ main{padding:16px 16px 40px}
 .tl p{margin:2px 0 0;font-size:15px;line-height:1.55;white-space:pre-wrap}
 .secret{background:#F6EEF1;border:1px solid #E7CFD8;border-radius:12px;padding:10px 12px;font-size:13px;color:var(--plum);line-height:1.5}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30}
+/* เว้นที่ให้แถบเวลา/แบตเตอรี่ด้านบน เมื่อเปิดจากไอคอนบนหน้าจอ */
+.top{padding-top:calc(18px + env(safe-area-inset-top))!important}
+.atop{padding-top:calc(12px + env(safe-area-inset-top))!important}
+.regtop{padding-top:calc(28px + env(safe-area-inset-top))!important}
+.wrap{padding-bottom:env(safe-area-inset-bottom)}
 </style>
 </head>
 <body>
